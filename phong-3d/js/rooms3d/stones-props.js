@@ -2,10 +2,11 @@
 // Mỗi ngày xong thì viên đá sáng lên và một cây nhỏ mọc cạnh đó (thấy tiến độ, không có điểm số).
 import * as THREE from 'three';
 import { textPlane } from '../scene.js';
-import { manifest, loadModel } from '../assets.js';
-import { place } from '../valley-decor.js';
 import { rng } from '../nature-parts.js';
-import { mat, proxy, glow } from './parts.js';
+import { mat, proxy, glow, go } from './parts.js';
+import { vatLieu, bongMem } from '../real/vatlieu.js';
+import { tanLa } from '../scene.js';
+import { mergeGeometries } from '../../vendor/BufferGeometryUtils.js';
 import { buildHourglass, buildCharger, buildDinner, buildIfThenBoard } from './stones-things.js';
 
 export const N = 14;
@@ -52,7 +53,8 @@ export function buildStonesProps({ built, ctx, api, on, T, stageNames }) {
   gg.fillStyle = '#8bc77c'; gg.fillRect(0, 0, 128, 128);
   for (let i = 0; i < 260; i++) { gg.fillStyle = `rgba(${60 + rand() * 40},${130 + rand() * 60},${60 + rand() * 40},.35)`; gg.fillRect(rand() * 128, rand() * 128, 2, 5); }
   const gt = new THREE.CanvasTexture(gc); gt.wrapS = gt.wrapT = THREE.RepeatWrapping; gt.repeat.set(6, 6); gt.colorSpace = THREE.SRGBColorSpace;
-  const grass = new THREE.Mesh(new THREE.PlaneGeometry(15.8, 15.8).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: gt, roughness: 1 }));
+  const grass = new THREE.Mesh(new THREE.PlaneGeometry(16, 16).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: gt, roughness: 1, emissive: 0x244a22, emissiveIntensity: 0.5 }));
+  built.parts.floorWood.visible = false;
   grass.position.y = 0.012; group.add(grass);
 
   /* lối đá */
@@ -60,7 +62,7 @@ export function buildStonesProps({ built, ctx, api, on, T, stageNames }) {
   const normalOf = (p) => ({ x: -p.tz, z: p.tx });
   pts.forEach((p, i) => {
     const n = i + 1, st = STAGE_OF(n), g = new THREE.Group(); g.position.set(p.x, 0, p.z); g.rotation.y = rand() * 6;
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.58, 0.16, 9), mat(STAGE_STONE[st], 0.95, { flatShading: true })); body.position.y = 0.07; g.add(body);
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.58, 0.16, 20), vatLieu('da', [1, 1], { color: new THREE.Color(STAGE_STONE[st]).lerp(new THREE.Color(0xffffff), 0.5) })); body.position.y = 0.07; g.add(body); g.add(bongMem(1.5, 1.5, 0.5));
     const topM = new THREE.MeshStandardMaterial({ map: stoneTex(n, STAGE_STONE[st], false), roughness: 0.9 });
     const top = new THREE.Mesh(new THREE.CircleGeometry(0.5, 24).rotateX(-Math.PI / 2), topM); top.position.y = 0.153; top.rotation.y = -g.rotation.y; g.add(top);
     const gl = glow(0xffd36b, 2.2, 0); gl.position.y = 0.3; g.add(gl);
@@ -70,9 +72,8 @@ export function buildStonesProps({ built, ctx, api, on, T, stageNames }) {
     // cây nhỏ cạnh đá, luân phiên hai bên lối
     const nm = normalOf(p), side = i % 2 ? 1 : -1, tx = p.x + nm.x * 1.05 * side, tz = p.z + nm.z * 1.05 * side;
     const tg = new THREE.Group(); tg.position.set(tx, 0, tz);
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 0.5, 7), mat(0x7a4a28, 0.9)); trunk.position.y = 0.25; tg.add(trunk);
-    const can = new THREE.Mesh(new THREE.IcosahedronGeometry(0.38, 1), mat(STAGE_TREE[st], 0.9)); can.position.y = 0.78; can.scale.y = 1.15; tg.add(can);
-    const can2 = new THREE.Mesh(new THREE.IcosahedronGeometry(0.26, 1), mat(STAGE_TREE[st], 0.9)); can2.position.set(0.15, 1.1, 0.05); tg.add(can2);
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.075, 0.6, 8), vatLieu('vo', [1, 1])); trunk.position.y = 0.3; tg.add(trunk); tg.add(bongMem(1.0, 1.0, 0.4));
+    const can = tanLa(0.95, new THREE.Color(STAGE_TREE[st]).lerp(new THREE.Color(0xffffff), 0.6).getHex()); can.position.y = 0.4; tg.add(can);
     tg.scale.setScalar(0.001); tg.visible = false; group.add(tg);
     trees.push({ g: tg, t: 0, grown: false, x: tx, z: tz, obs: null, side });
   });
@@ -81,13 +82,13 @@ export function buildStonesProps({ built, ctx, api, on, T, stageNames }) {
   [[0, 0], [4, 1], [9, 2]].forEach(([idx, st]) => {
     const p = pts[idx], nm = normalOf(p), gx = p.x - p.tx * (idx ? 0.85 : 0.9), gz = p.z - p.tz * (idx ? 0.85 : 0.9), g = new THREE.Group(); g.position.set(gx, 0, gz);
     g.rotation.y = Math.atan2(-p.tx, -p.tz);
-    const wd = mat(0x8a5a33, 0.85);
-    for (const s of [-1, 1]) { const post = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 2.3, 8), wd); post.position.set(s * 1.25, 1.15, 0); g.add(post); }
+    const wd = go(0xd0a070, [1, 3]);
+    for (const s of [-1, 1]) { const post = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 2.3, 12), wd); post.position.set(s * 1.25, 1.15, 0); g.add(post); }
     const beam = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.14, 0.16), wd); beam.position.y = 2.3; g.add(beam);
     const nameTxt = stageNames[st];
     const sign = textPlane([{ text: nameTxt, size: Math.min(58, Math.floor(540 / (nameTxt.length * 0.56))), y: 70 }], `#${new THREE.Color(STAGE_STONE[st]).getHexString()}`, 600, 140, 2.1);
     sign.position.set(0, 2.0, 0.02); g.add(sign);
-    const vine = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.05, 6, 20, Math.PI), mat(0x4aa65f, 0.9)); vine.position.y = 2.22; vine.scale.y = 0.18; g.add(vine);
+    const vine = new THREE.Mesh(new THREE.TorusGeometry(1.2, 0.05, 6, 20, Math.PI), mat(0x4aa65f, 0.9, { flatShading: false })); vine.position.y = 2.22; vine.scale.y = 0.18; g.add(vine);
     group.add(g);
     for (const s of [-1, 1]) addObs(gx + nm.x * s * 1.25, gz + nm.z * s * 1.25, 0.18);
   });
@@ -107,27 +108,31 @@ export function buildStonesProps({ built, ctx, api, on, T, stageNames }) {
   const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.24, 4), new THREE.MeshBasicMaterial({ color: 0xfbbf24, toneMapped: false })); arrow.rotation.x = Math.PI; group.add(arrow);
   const arrowGlow = glow(0xfde68a, 1.3, 0.45); group.add(arrowGlow);
 
-  /* bụi cây và hoa (mô hình Kenney, CC0) dọc tường; tải lỗi thì bỏ qua */
-  manifest().then(async (m) => {
-    if (!m.kenney) return;
-    const names = ['plant_bushLarge', 'plant_bush', 'plant_bushDetailed', 'flower_purpleA', 'flower_redA', 'flower_yellowA', 'flower_yellowB', 'flower_redB'];
-    const got = await Promise.all(names.map((n) => loadModel(`${m.kenney}${n}.glb`)));
-    if (!got.every(Boolean)) return;
-    const M = Object.fromEntries(names.map((n, i) => [n, got[i]])), deco = new THREE.Group(); group.add(deco);
-    const bushes = ['plant_bushLarge', 'plant_bush', 'plant_bushDetailed'];
+  /* bụi cây (tán lá thật) và hoa dọc tường; không dùng mô hình ngoài */
+  let decoRef = null;
+  { const deco = new THREE.Group(); group.add(deco);
+    const bush = (x, z, h) => { const b = tanLa(h, 0xe0ffd8); b.position.set(x, 0, z); b.rotation.y = rand() * 6; deco.add(b); const sh = bongMem(h * 1.1, h * 1.1, 0.4); sh.position.set(x, 0.012, z); deco.add(sh); };
     for (let k = -6.6; k <= 6.7; k += 1.3) {
-      place(deco, M[bushes[Math.floor(rand() * 3)]], { x: k + rand() * 0.4, z: -7.3, h: 1.0 + rand() * 0.5, ry: rand() * 6 });
-      if (k > -6 && k < 6) { place(deco, M[bushes[Math.floor(rand() * 3)]], { x: -7.35, z: k, h: 0.9 + rand() * 0.4, ry: rand() * 6 }); place(deco, M[bushes[Math.floor(rand() * 3)]], { x: 7.35, z: k, h: 0.9 + rand() * 0.4, ry: rand() * 6 }); }
+      bush(k + rand() * 0.4, -7.3, 1.0 + rand() * 0.5);
+      if (k > -6 && k < 6) { bush(-7.35, k, 0.9 + rand() * 0.4); bush(7.35, k, 0.9 + rand() * 0.4); }
     }
-    const fl = names.slice(3);
+    const stemG = [], petG = [], col = new THREE.Color(), pal = ['#f9a8d4', '#fde68a', '#ffffff', '#c4b5fd', '#fca5a5'];
     for (let n = 0, put = 0; n < 300 && put < 22; n++) {
       const x = (rand() - 0.5) * 13.4, z = -6.4 + rand() * 11;
       if (pts.some((p) => Math.hypot(p.x - x, p.z - z) < 1.5) || built.obstacles.some((o) => Math.hypot(o.x - c.x - x, o.z - c.z - z) < 1.2)) continue;
-      for (let k = 0; k < 3; k++) place(deco, M[fl[Math.floor(rand() * fl.length)]], { x: x + (rand() - 0.5) * 0.6, z: z + (rand() - 0.5) * 0.6, h: 0.32 + rand() * 0.18, ry: rand() * 6 });
+      for (let k = 0; k < 3; k++) {
+        const h = 0.22 + rand() * 0.18, fx = x + (rand() - 0.5) * 0.6, fz = z + (rand() - 0.5) * 0.6;
+        stemG.push(new THREE.CylinderGeometry(0.008, 0.01, h, 5).translate(fx, h / 2, fz));
+        const pg = new THREE.SphereGeometry(0.045 + rand() * 0.02, 10, 8).scale(1, 0.6, 1).translate(fx, h + 0.01, fz);
+        col.set(pal[Math.floor(rand() * pal.length)]); const n3 = pg.attributes.position.count, cs = new Float32Array(n3 * 3);
+        for (let q = 0; q < n3; q++) { cs[q * 3] = col.r; cs[q * 3 + 1] = col.g; cs[q * 3 + 2] = col.b; }
+        pg.setAttribute('color', new THREE.BufferAttribute(cs, 3)); petG.push(pg);
+      }
       put++;
     }
-    deco.visible = !ctx.lite; props.deco = deco;
-  });
+    deco.add(new THREE.Mesh(mergeGeometries(stemG.map((g) => g.toNonIndexed())), new THREE.MeshStandardMaterial({ color: 0x3f7f3a, roughness: 1 })));
+    deco.add(new THREE.Mesh(mergeGeometries(petG.map((g) => g.toNonIndexed())), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, emissive: 0xffffff, emissiveIntensity: 0.2 })));
+    deco.visible = !ctx.lite; decoRef = deco; }
 
   const worldPos = new THREE.Vector3();
   const props = {
@@ -156,7 +161,7 @@ export function buildStonesProps({ built, ctx, api, on, T, stageNames }) {
     },
     setHourglass(f) { hg.setProgress(f); },
     hideHourglass() { hg.group.visible = false; },
-    setLite(on) { if (props.deco) props.deco.visible = !on; },
+    setLite(on) { if (decoRef) decoRef.visible = !on; },
     update(t, dt) {
       const nd = api.nextDay();
       arrow.visible = arrowGlow.visible = !!nd;

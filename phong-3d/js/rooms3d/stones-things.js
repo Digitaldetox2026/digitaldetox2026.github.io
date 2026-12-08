@@ -1,16 +1,18 @@
 // Đồ vật trong khu vườn 14 viên đá (phòng Thử thách): đồng hồ cát, trạm sạc (ngày 3), bàn ăn không điện thoại (ngày 4),
 // bảng "Nếu... thì..." (ngày 13). Hình khối đơn giản dựng trong máy; không có file ngoài.
 import * as THREE from 'three';
-import { mat, label, proxy, glow } from './parts.js';
+import { mat, label, proxy, glow, go } from './parts.js';
+import { hopBo, bongMem, vatLieu } from '../real/vatlieu.js';
 
-const wood = 0x9a6a3a, darkWood = 0x6b4426;
-const box = (w, h, d, m, x, y, z, parent) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); parent.add(o); return o; };
+const wood = 0xe0b88a, darkWood = 0xb48560;
+const gw = (c) => go(c, [1, 1]);
+const box = (w, h, d, m, x, y, z, parent) => { const o = new THREE.Mesh(hopBo(w, h, d, Math.min(0.02, w / 3, h / 3, d / 3)), m); o.position.set(x, y, z); parent.add(o); return o; };
 
 /** Đồng hồ cát 3D: cát trên vơi dần, cát dưới đầy dần. setProgress(0..1). Cao khoảng 1 mét. */
 export function buildHourglass() {
   const g = new THREE.Group(), s = new THREE.Group(); s.scale.setScalar(1.4); s.position.y = 0.62; g.add(s);
-  const stump = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.4, 0.62, 12), mat(0x8a5a33, 0.9)); stump.position.y = 0.31; g.add(stump);   // đặt trên gốc cây cho ngang tầm mắt
-  const wd = mat(darkWood, 0.8);
+  const stump = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.4, 0.62, 20), vatLieu('vo', [2, 1])); stump.position.y = 0.31; g.add(stump); g.add(bongMem(1.3, 1.3, 0.5));   // đặt trên gốc cây cho ngang tầm mắt
+  const wd = gw(darkWood);
   for (const y of [0.02, 0.64]) { const d = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.05, 20), wd); d.position.y = y; s.add(d); }
   for (let i = 0; i < 3; i++) { const a = i * 2.094, p = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.62, 6), wd); p.position.set(Math.cos(a) * 0.22, 0.33, Math.sin(a) * 0.22); s.add(p); }
   const prof = [[0.2, 0.05], [0.185, 0.12], [0.13, 0.2], [0.055, 0.28], [0.022, 0.325], [0.055, 0.37], [0.13, 0.45], [0.185, 0.53], [0.2, 0.6]].map(([x, y]) => new THREE.Vector2(x, y));
@@ -38,7 +40,7 @@ export function buildHourglass() {
 
 /** Trạm sạc: bàn gỗ thấp có ổ điện và điện thoại đang sạc, cạnh một chiếc đèn ngủ. */
 export function buildCharger() {
-  const g = new THREE.Group(), wd = mat(wood, 0.8), dk = mat(darkWood, 0.8);
+  const g = new THREE.Group(), wd = gw(wood), dk = gw(darkWood); g.add(bongMem(1.8, 1.2, 0.5));
   box(1.1, 0.07, 0.6, wd, 0, 0.55, 0, g);
   for (const [x, z] of [[-0.48, -0.24], [0.48, -0.24], [-0.48, 0.24], [0.48, 0.24]]) box(0.07, 0.52, 0.07, dk, x, 0.26, z, g);
   box(0.4, 0.04, 0.1, mat(0xe5e7eb, 0.5), -0.25, 0.61, -0.12, g);                       // ổ cắm
@@ -54,7 +56,7 @@ export function buildCharger() {
 
 /** Bàn ăn không điện thoại: bàn gỗ, hai đĩa + bát, hai ghế đẩu và một hộp gỗ để cất điện thoại. */
 export function buildDinner() {
-  const g = new THREE.Group(), wd = mat(wood, 0.8), dk = mat(darkWood, 0.8), white = mat(0xf8fafc, 0.4);
+  const g = new THREE.Group(), wd = gw(wood), dk = gw(darkWood), white = mat(0xf8fafc, 0.4); g.add(bongMem(2.6, 2.4, 0.5));
   box(1.5, 0.07, 0.9, wd, 0, 0.74, 0, g);
   for (const [x, z] of [[-0.68, -0.38], [0.68, -0.38], [-0.68, 0.38], [0.68, 0.38]]) box(0.08, 0.72, 0.08, dk, x, 0.36, z, g);
   for (const x of [-0.4, 0.4]) {
@@ -63,7 +65,7 @@ export function buildDinner() {
     const stool = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.17, 0.5, 12), dk); stool.position.set(x, 0.25, 0.85); g.add(stool);
   }
   const bx = new THREE.Group(); bx.position.set(0, 0.78, -0.25); g.add(bx);
-  box(0.34, 0.14, 0.2, mat(0x7a4a28, 0.8), 0, 0.07, 0, bx);
+  box(0.34, 0.14, 0.2, gw(0xc89a6a), 0, 0.07, 0, bx);
   box(0.26, 0.01, 0.015, mat(0x1f2937, 0.5), 0, 0.145, 0, bx);                          // khe bỏ điện thoại
   const tag = label('🍚 Bàn ăn không điện thoại', 1.8, '#b45309'); tag.position.set(0, 1.5, 0); g.add(tag);
   g.add(proxy(1.0, 0.7));
@@ -88,8 +90,9 @@ export function buildIfThenBoard(T) {
   };
   draw('');
   const board = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.1), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); board.position.set(0, 1.45, 0.06); g.add(board);
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(1.72, 1.22, 0.08), mat(darkWood, 0.8)); frame.position.set(0, 1.45, 0.0); g.add(frame);
-  for (const x of [-0.7, 0.7]) box(0.09, 1.0, 0.09, mat(darkWood, 0.8), x, 0.5, -0.02, g);
+  const frame = new THREE.Mesh(hopBo(1.72, 1.22, 0.08, 0.03), gw(darkWood)); frame.position.set(0, 1.45, 0.0); g.add(frame);
+  for (const x of [-0.7, 0.7]) box(0.09, 1.0, 0.09, gw(darkWood), x, 0.5, -0.02, g);
+  g.add(bongMem(2.0, 0.9, 0.5));
   g.add(proxy(0.95, 1.4));
   g.userData.setPlan = draw;
   return g;

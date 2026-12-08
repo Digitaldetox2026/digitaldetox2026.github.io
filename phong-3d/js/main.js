@@ -1,7 +1,7 @@
 // Điểm vào. Người chơi = góc nhìn 3D (mắt nhìn). Reset = người dẫn đường: chào, đi phía trước, chỉ cửa.
 import * as THREE from 'three';
 import { createMascot } from './mascot.js';
-import { buildLobby, LOBBY_LIMIT } from './lobby.js';
+import { buildLobby, LOBBY_LIMIT, taiSanh, SUONG, SUONG_GAN, SUONG_XA } from './lobby.js';
 import { buildRoom, ROOM_LIMIT } from './room3d.js';
 import { createControls } from './controls.js';
 import { $, el, say, initPanel, closePanel, isPanelOpen } from './ui.js';
@@ -31,14 +31,17 @@ async function boot() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xdcebf6);
-  scene.fog = new THREE.Fog(0xdcebf6, 80, 215);
+  scene.background = new THREE.Color(SUONG);      // MỘT màu sương cho nền, sương và chân trời (vòm trời vẽ trong valley.sky)
+  scene.fog = new THREE.Fog(SUONG, SUONG_GAN, SUONG_XA);
   const camera = new THREE.PerspectiveCamera(70, 1, 0.1, 500);
   camera.rotation.order = 'YXZ';
-  const hemi = new THREE.HemisphereLight(0xffffff, 0xbcd0ee, 1.7); scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xffffff, 1.3); sun.position.set(10, 25, 14); scene.add(sun);
-  const LOBBY_LIGHT = { hemi: 1.7, sky: 0xffffff, ground: 0xbcd0ee, sun: 1.3, sunColor: 0xffffff };
-  const lightNow = { sky: new THREE.Color(0xffffff), ground: new THREE.Color(0xbcd0ee), sunC: new THREE.Color(0xffffff) };
+  // Ánh sáng sảnh hai tông: nắng ấm buổi sáng chếch từ đông-bắc + ánh phụ lạnh từ phía đối diện (sáng các mặt tiền quay lưng nắng).
+  // Đèn chiếu TOÀN cảnh nên phòng (không khai báo fill) tắt ánh phụ: phòng giữ đúng ánh sáng riêng của nó.
+  const hemi = new THREE.HemisphereLight(0xdcebff, 0xb2a577, 1.5); scene.add(hemi);
+  const sun = new THREE.DirectionalLight(0xffe6bf, 2.3); sun.position.set(16, 22, 10); scene.add(sun);
+  const fill = new THREE.DirectionalLight(0xc4d9ff, 0.8); fill.position.set(-14, 10, -12); scene.add(fill);
+  const LOBBY_LIGHT = { hemi: 1.5, sky: 0xdcebff, ground: 0xb2a577, sun: 2.3, sunColor: 0xffe6bf, fill: 0.8 };
+  const lightNow = { sky: new THREE.Color(0xdcebff), ground: new THREE.Color(0xb2a577), sunC: new THREE.Color(0xffe6bf) };
   const tmpC = new THREE.Color();
   const resize = () => {
     renderer.setSize(innerWidth, innerHeight, false);
@@ -48,13 +51,13 @@ async function boot() {
   };
   addEventListener('resize', resize); resize();
 
+  await taiSanh();   // ảnh vân + đá của sảnh tải trước một lần
   const lobby = buildLobby(list); scene.add(lobby.group);
   const valley = lobby.valley; scene.add(valley.sky);
   // bầu trời HDR thật (CC0) nếu có khai báo và tải được; không thì giữ bầu trời tự vẽ
   manifest().then((m) => { if (m.models && m.models.boulder) valley.addHeroRocks(m.models.boulder).then(() => valley.setLite(lite)); if (m.kenney) valley.addDecor(m.kenney); return m; }).then((m) => m.sky && loadSkyHDR(m.sky, renderer)).then((r) => {
     if (!r) return;
-    scene.background = r.background; scene.environment = r.env; scene.environmentIntensity = 0.35;
-    scene.backgroundIntensity = 1.7; // HDR thô khá tối, nâng sáng cho hợp cảnh buổi sáng dịu valley.sky.visible = false;
+    scene.environment = r.env; scene.environmentIntensity = 0.35; // chỉ lấy HDR làm ánh phản chiếu; nền trời là vòm ảnh của sảnh
   });
   const built = {};
   list.forEach((room, i) => { // các phòng đặt thật xa sảnh nên không bao giờ thấy từ sảnh
@@ -118,6 +121,14 @@ async function boot() {
     return visited.has(zone) ? b.exit : b.object;
   }
 
+  /** Chỉ vẽ khu đang đứng (nhẹ máy): ở phòng thì ẩn sảnh và các phòng khác; vòm trời chỉ giữ khi khu đó nhìn được lên trời (sảnh, phòng vườn/không trần). */
+  function showZone(z) {
+    lobby.group.visible = z === 'lobby';
+    for (const [id, b] of Object.entries(built)) b.group.visible = id === z;
+    valley.sky.visible = z === 'lobby' || !built[z].parts.ceiling.visible;
+  }
+  showZone('lobby');
+
   /* ---------- đi tới phòng (có làm mờ) ---------- */
   function goto(id, opts = {}) {
     if (fading) return;
@@ -139,6 +150,7 @@ async function boot() {
         if (built[id].variant) built[id].variant.enter();
         say(roomById(id).enter, 9000);
       }
+      showZone(zone);   // màn đang tối: đổi khu được vẽ lúc này thì không thấy giật
       controls.clearKeys();
       snapGuide();
       const rp0 = roomPost(); if (rp0) guide.play(rp0.pose); else guide.play('wave');
@@ -399,7 +411,7 @@ async function boot() {
 
     { // ánh sáng đổi mềm theo khu vực: sảnh sáng ban ngày, phòng thiền ấm và dịu
       const tl = (zone !== 'lobby' && built[zone].variant && built[zone].variant.lighting) || LOBBY_LIGHT, k3 = 1 - Math.exp(-dt * 2.5);
-      hemi.intensity += (tl.hemi - hemi.intensity) * k3; sun.intensity += (tl.sun - sun.intensity) * k3;
+      hemi.intensity += (tl.hemi - hemi.intensity) * k3; sun.intensity += (tl.sun - sun.intensity) * k3; fill.intensity += ((tl.fill ?? 0) - fill.intensity) * k3;
       hemi.color.lerp(tmpC.set(tl.sky), k3); hemi.groundColor.lerp(tmpC.set(tl.ground), k3); sun.color.lerp(tmpC.set(tl.sunColor), k3);
     }
     lobby.update(t, dt, player, goalDoorIndex());

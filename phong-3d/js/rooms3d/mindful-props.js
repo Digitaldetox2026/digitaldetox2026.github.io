@@ -3,7 +3,8 @@
 // 2 khung ảnh = thiền có hướng dẫn; màn hình = tạm dừng; micro = thu giọng nhắc.
 import * as THREE from 'three';
 import { loadTexture } from '../assets.js';
-import { mat, label, proxy, woodTex } from './parts.js';
+import { mat, label, proxy, go, vai, glow, lightPool } from './parts.js';
+import { vatLieu, hopBo, bongMem } from '../real/vatlieu.js';
 
 const HALF = 8;
 export const POSTS = { 'xep-bang': { x: 3.0, z: -2.3, pose: 'sit' }, ghe: { x: 4.5, z: -2.3, pose: 'chair' }, dung: { x: 6.0, z: -2.3, pose: 'stand' } };
@@ -20,32 +21,36 @@ export function buildMindfulProps({ built, ctx, sel, on }) {
   const addObs = (x, z, r) => { const o = { x: c.x + x, z: c.z + z, r }; built.obstacles.push(o); obstacles.push(o); };
 
   // ẩn các món mặc định của phòng chung (bệ, quả tinh thể, thảm, bảng tên); bỏ vật cản của bệ
-  for (const k of ['shape', 'pedestal', 'rug', 'sign']) built.parts[k].visible = false;
+  for (const k of ['shape', 'pedestal', 'rug', 'sign', 'ceiling', 'skylight']) built.parts[k].visible = false;   // trần gỗ kín dựng riêng bên dưới
   const i = built.obstacles.indexOf(built.parts.pedObstacle); if (i >= 0) built.obstacles.splice(i, 1);
 
-  /* sàn gỗ, xà ngang, đèn lồng */
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(15.8, 15.8).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: woodTex(), roughness: 0.75 }));
-  floor.position.y = 0.012; group.add(floor);
-  const beamM = mat(0x7a4a28, 0.8);
-  for (let k = -3; k <= 3; k++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 16.6), beamM); b.position.set(k * 2.5, 4.35, 0); group.add(b); }
-  for (const z of [-7.8, 7.6]) { const b = new THREE.Mesh(new THREE.BoxGeometry(16.6, 0.3, 0.3), beamM); b.position.set(0, 4.3, z); group.add(b); }
-  const lanternM = new THREE.MeshBasicMaterial({ color: 0xffd9a0 });
+  /* trần gỗ kín với xà ngang, đèn lồng giấy (sàn, tường, cửa sổ dùng vỏ phòng chung) */
+  const beamM = go(0xb48a62, [1, 1]);
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(16, 16).rotateX(Math.PI / 2), vatLieu('go', [6, 6], { color: new THREE.Color(0xb08560).multiplyScalar(1.5), emissive: 0x6a4a2a, emissiveIntensity: 0.95, side: THREE.DoubleSide }));
+  ceil.position.y = 4.2; group.add(ceil);
+  for (let k = -3; k <= 3; k++) { const b = new THREE.Mesh(hopBo(0.28, 0.28, 16, 0.02), beamM); b.position.set(k * 2.5, 4.06, 0); group.add(b); }
+  for (const z of [-7.8, 7.8]) { const b = new THREE.Mesh(hopBo(16, 0.28, 0.28, 0.02), beamM); b.position.set(0, 4.06, z); group.add(b); }
+  const lanternM = new THREE.MeshBasicMaterial({ color: 0xffd9a0, toneMapped: false });
+  const lanterns = [];
   for (const [x, z] of [[-4.5, -2], [4.5, -2], [0, 3]]) {
-    const l = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 8), lanternM); l.position.set(x, 3.7, z); group.add(l);
-    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.6), beamM); cord.position.set(x, 4.05, z); group.add(cord);
+    const l = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), lanternM); l.scale.y = 1.25; l.position.set(x, 3.5, z); group.add(l);
+    const capM = vatLieu('goToi', [1, 1]);
+    for (const y of [3.18, 3.82]) { const cp = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.03, 10), capM); cp.position.set(x, y, z); group.add(cp); }
+    const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.4), capM); cord.position.set(x, 4.0, z); group.add(cord);
+    const hl = glow(0xffc27a, 1.6, 0.45); hl.position.set(x, 3.5, z); group.add(hl); lanterns.push(hl);
+    const lp = lightPool(0xffc88a, 1.8, 0.14); lp.position.set(x, 0.03, z); group.add(lp);
   }
-  for (const sx of [-8, 8]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 16.6), beamM); b.position.set(sx, 4.35, 0); group.add(b); }
-  // trần gỗ kín để trong phòng như trong chòi: ấm, tối dịu, không thấy trời sáng chói
-  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(16.8, 16.8).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x5b3d26, roughness: 0.9 }));
-  ceil.position.y = 4.5; group.add(ceil);
-  const warm = new THREE.PointLight(0xffc98a, 2.4, 20, 1.3); warm.position.set(0, 3.5, 1); group.add(warm);       // đèn lồng ấm, hơi nhấp nhô như nến
-  const screenLight = new THREE.PointLight(0xbfe3c8, 1.4, 14, 1.5); screenLight.position.set(0, 2.4, -6.2); group.add(screenLight); // ánh từ màn hình, đổi màu theo cảnh
+  // KHÔNG dùng PointLight (tụt ~14 fps): ánh ấm và ánh màn hình là vầng sáng giả cộng màu
+  const warm = { intensity: 2.4 };
+  const screenGlow = glow(0xbfe3c8, 9, 0.3); screenGlow.position.set(0, 2.4, -7.2); group.add(screenGlow);
+  const screenLight = { color: screenGlow.material.color, set intensity(v) { screenGlow.material.opacity = 0.2 * v; }, get intensity() { return screenGlow.material.opacity / 0.2; } };
+  const screenPool = lightPool(0xbfe3c8, 3.5, 0.12); screenPool.position.set(0, 0.03, -5.2); group.add(screenPool);
 
   /* khung ảnh bìa video (chạm = xem thiền có hướng dẫn) */
   const videos = ctx.data.mindful.room.videos;
   videos.map((v, idx) => {
     const g = new THREE.Group(); g.position.set(idx ? 5.6 : -5.6, 2.4, -HALF + 0.14); group.add(g);
-    const frame = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.6, 0.12), mat(0x8a5a33, 0.8)); g.add(frame);
+    const frame = new THREE.Mesh(hopBo(2.6, 1.6, 0.12, 0.03), go(0xc89a6a)); g.add(frame);
     const pm = new THREE.MeshBasicMaterial({ color: 0xdddddd, toneMapped: false });
     const pic = new THREE.Mesh(new THREE.PlaneGeometry(2.36, 1.33), pm); pic.position.z = 0.07; g.add(pic);
     loadTexture(v.cover).then((t) => { if (t) { pm.map = t; pm.color.set(0xffffff); pm.needsUpdate = true; } });
@@ -61,11 +66,16 @@ export function buildMindfulProps({ built, ctx, sel, on }) {
   /* tư thế: gối / ghế / vòng tròn đứng (Reset ngồi ở đúng chỗ đã chọn) */
   const tag = (name, x, z, y = 1.15, dz = 0.9) => { const l = label(name, 1.15); l.position.set(x, y, z + dz); group.add(l); };
   const cushion = new THREE.Group(); cushion.position.set(POSTS['xep-bang'].x, 0, POSTS['xep-bang'].z);
-  { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.68, 0.18, 20), mat(0xe29a7f, 0.95)); b.position.y = 0.1; const top = new THREE.Mesh(new THREE.SphereGeometry(0.55, 16, 8), mat(0xf0b39a, 0.95)); top.scale.y = 0.2; top.position.y = 0.19; cushion.add(b, top, proxy(0.8, 0.2)); }
+  { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.64, 0.14, 28), vai('#d98a6c')); b.position.y = 0.08;
+    const top = new THREE.Mesh(new THREE.SphereGeometry(0.58, 24, 12), vai('#e9a98d')); top.scale.set(1, 0.24, 1); top.position.y = 0.15;
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.035, 8, 28).rotateX(Math.PI / 2), vai('#c97a5d')); ring.position.y = 0.09;
+    cushion.add(b, top, ring, bongMem(1.8, 1.8, 0.5), proxy(0.8, 0.2)); }
   const chair = new THREE.Group(); chair.position.set(POSTS.ghe.x, 0, POSTS.ghe.z);
-  { const wd = mat(0xa4713f, 0.8); const seat = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.08, 0.85), wd); seat.position.y = 0.34; chair.add(seat);
-    for (const [lx, lz] of [[-0.36, -0.36], [0.36, -0.36], [-0.36, 0.36], [0.36, 0.36]]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.34, 0.07), wd); l.position.set(lx, 0.17, lz); chair.add(l); }
-    const back = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.7, 0.07), wd); back.position.set(0, 0.74, 0.4); chair.add(back); chair.add(proxy(0.8, 0.5)); }
+  { const wd = go(0xd9b48a), seat = new THREE.Mesh(hopBo(0.85, 0.07, 0.85, 0.025), wd); seat.position.y = 0.4; chair.add(seat);
+    for (const [lx, lz] of [[-0.36, -0.36], [0.36, -0.36], [-0.36, 0.36], [0.36, 0.36]]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.022, 0.4, 8), wd); l.position.set(lx, 0.2, lz); chair.add(l); }
+    const back = new THREE.Mesh(hopBo(0.85, 0.55, 0.05, 0.02), wd); back.position.set(0, 0.74, 0.4); back.rotation.x = -0.08; chair.add(back);
+    for (const x of [-0.32, 0.32]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.4, 8), wd); l.position.set(x, 0.62, 0.4); chair.add(l); }
+    chair.add(bongMem(1.5, 1.5, 0.5), proxy(0.8, 0.5)); }
   const ring = new THREE.Group(); ring.position.set(POSTS.dung.x, 0, POSTS.dung.z);
   { const r = new THREE.Mesh(new THREE.TorusGeometry(0.7, 0.05, 8, 32).rotateX(Math.PI / 2), mat(0x34d399, 0.6, { emissive: 0x34d399, emissiveIntensity: 0.3 })); r.position.y = 0.04;
     const d = new THREE.Mesh(new THREE.CircleGeometry(0.7, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xbbf7d0, transparent: true, opacity: 0.55 })); d.position.y = 0.025; ring.add(r, d, proxy(0.9, 0.3)); }
@@ -78,13 +88,13 @@ export function buildMindfulProps({ built, ctx, sel, on }) {
   /* 3 viên đá ghi số phút */
   const stoneRow = [1, 3, 5].map((m, k) => {
     const x = -3.0 - k * 1.5, z = -2.3, g = new THREE.Group(); g.position.set(x, 0, z);
-    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.52, 0.24, 14), mat(0x9a968c, 1)); st.position.y = 0.12;
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.52, 0.24, 20), vatLieu('da', [1, 1])); st.position.y = 0.12; g.add(bongMem(1.4, 1.4, 0.5));
     const cv = document.createElement('canvas'); cv.width = cv.height = 128; const cg = cv.getContext('2d');
     cg.fillStyle = '#b9b4a8'; cg.beginPath(); cg.arc(64, 64, 62, 0, 6.283); cg.fill();
     cg.fillStyle = '#5a564c'; cg.font = '700 64px "Be Vietnam Pro", system-ui, sans-serif'; cg.textAlign = 'center'; cg.textBaseline = 'middle'; cg.fillText(String(m), 64, 58);
     cg.font = '600 22px "Be Vietnam Pro", system-ui, sans-serif'; cg.fillText('phút', 64, 98);
     const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace;
-    const top = new THREE.Mesh(new THREE.CircleGeometry(0.44, 24).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: tx })); top.position.y = 0.245;
+    const top = new THREE.Mesh(new THREE.CircleGeometry(0.44, 24).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: tx, roughness: 0.9, emissive: 0xffffff, emissiveMap: tx, emissiveIntensity: 0.45 })); top.position.y = 0.245;
     g.add(st, top, proxy(0.65, 0.25)); group.add(g);
     picker.register({ object: g, reach: 18, haloAt: [0, 0.5, 0], haloSize: 1.3, selected: () => sel.min === m, onTap: () => on.minutes(m) });
     return g;
@@ -92,8 +102,9 @@ export function buildMindfulProps({ built, ctx, sel, on }) {
   tag('Số phút', -4.5, -2.3, 0.28, 1.4); void stoneRow;
 
   /* bàn gỗ thấp có 4 món để chọn cảnh + micro */
-  const table = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.12, 1.0), mat(0x9a6a3a, 0.8)); table.position.set(-4.0, 0.5, 1.4); group.add(table);
-  for (const lx of [-2.7, 2.7]) for (const lz of [-0.4, 0.4]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.5, 0.1), mat(0x7a4a28, 0.8)); l.position.set(-4.0 + lx, 0.25, 1.4 + lz); group.add(l); }
+  const table = new THREE.Mesh(hopBo(5.8, 0.08, 1.0, 0.03), go(0xe0b88a, [3, 1])); table.position.set(-4.0, 0.5, 1.4); group.add(table);
+  for (const lx of [-2.7, 2.7]) for (const lz of [-0.4, 0.4]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.46, 10), go(0xb48560)); l.position.set(-4.0 + lx, 0.23, 1.4 + lz); group.add(l); }
+  { const tb = bongMem(6.6, 1.9, 0.5); tb.position.set(-4.0, 0.014, 1.4); group.add(tb); }
   [-2.2, -3.6, -5.0, -6.2].forEach((x) => addObs(x, 1.4, 0.55));
   const item = (id, x, build, name) => {
     const g = new THREE.Group(); g.position.set(x, 0.56, 1.4); build(g); g.add(proxy(0.42, 0.25)); group.add(g);
@@ -132,7 +143,7 @@ export function buildMindfulProps({ built, ctx, sel, on }) {
     setOrbShown(on) { orbG.visible = on; floorGlow.visible = on; if (on) orbTag.visible = true; },
     /** Ánh sáng ấm nhấp nhô rất nhẹ; ánh màn hình đổi màu theo cảnh/video đang chiếu. */
     updateLight(t, scene, video) {
-      warm.intensity = 2.3 + Math.sin(t * 1.7) * 0.1 + Math.sin(t * 4.3) * 0.05;
+      warm.intensity = 2.3;
       screenLight.color.lerp(new THREE.Color(video ? 0xd8e2ff : SCENE_LIGHT[scene] ?? 0xffffff), 0.04);
       screenLight.intensity = video ? 1.1 : 1.4;
     },

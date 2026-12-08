@@ -29,10 +29,10 @@
       "icon": "🎮",
       "color": "#f59e0b",
       "shape": "dice",
-      "demo": true,
-      "object": "Xem phòng Trò chơi",
-      "enter": "Phòng Trò chơi: luyện chú ý qua các tình huống nhỏ. Đi tới chạm vào vật ở giữa phòng để xem nhé.",
-      "intro": "Ở đây sẽ có các trò chơi ngắn giúp luyện chú ý và nhận ra tình huống dễ bị cuốn vào video ngắn. Bản web D-RESET đã có mini-game 6 tình huống; phòng này sẽ nối vào đó ở bước sau."
+      "demo": false,
+      "object": "Chơi ở bàn tình huống và giá đèn chú ý",
+      "enter": "Phòng luyện chú ý. Bên trái là bàn tình huống, bên phải là giá đèn lồng. Chạm chuông đồng ở mỗi góc để bắt đầu nhé.",
+      "hint": "Chạm chuông đồng ở bàn tình huống hoặc ở giá đèn để bắt đầu một trò ngắn nhé."
     },
     {
       "id": "hieu-co-che",
@@ -40,10 +40,10 @@
       "icon": "🧠",
       "color": "#8b5cf6",
       "shape": "ico",
-      "demo": true,
-      "object": "Xem phòng Hiểu cơ chế",
-      "enter": "Phòng Hiểu cơ chế: vì sao video ngắn dễ cuốn mình đi?. Đi tới chạm vào vật ở giữa phòng để xem nhé.",
-      "intro": "Ở đây sẽ giải thích đơn giản vì sao video ngắn dễ cuốn người xem, bằng thẻ lật và mô hình 3D. Bản web D-RESET đã có phần này; phòng sẽ nối vào đó ở bước sau."
+      "demo": false,
+      "object": "Đi vòng triển lãm, chạm từng hiện vật",
+      "enter": "Đây là gian triển lãm nhỏ. Chạm hiện vật có vòng sáng vàng để xem nó chạy, mình sẽ kể từng cái. Đi từ trái sang phải nhé.",
+      "hint": "Chạm hiện vật có vòng sáng vàng, hoặc đi theo vòng sáng mềm trên sàn."
     },
     {
       "id": "chanh-niem",
@@ -61,11 +61,11 @@
       "icon": "🔁",
       "color": "#ec4899",
       "shape": "stack",
-      "demo": true,
-      "object": "Xem phòng Thói quen",
-      "enter": "Phòng Thói quen: tự đặt mục tiêu nhỏ và theo dõi. Đi tới chạm vào vật ở giữa phòng để xem nhé.",
-      "intro": "Ở đây bạn sẽ tự đặt mục tiêu nhỏ (đi bộ, đọc sách bao nhiêu phút...) và theo dõi mỗi ngày. Phần này đang làm. Trong lúc chờ, bạn có thể xem cách dùng sẵn các tính năng trên điện thoại.",
-      "phoneGuide": true
+      "demo": false,
+      "object": "Chọn việc nhỏ và bỏ bi vào hũ",
+      "enter": "Đây là góc học nhỏ của mình. Chạm đồ vật trên kệ để chọn một việc nhỏ, chạm đồng hồ cát để chọn số phút, rồi chạm hũ thủy tinh khi bạn làm xong việc ngoài đời nhé.",
+      "phoneGuide": true,
+      "hint": "Chạm đồ vật trên kệ, đồng hồ cát, bảng gỗ hoặc hũ thủy tinh nhé."
     },
     {
       "id": "thu-thach",
@@ -84,10 +84,10 @@
       "icon": "🌳",
       "color": "#14b8a6",
       "shape": "tree",
-      "demo": true,
-      "object": "Xem phòng Ngoài màn hình",
-      "enter": "Phòng Ngoài màn hình: những việc vui không cần màn hình. Đi tới chạm vào vật ở giữa phòng để xem nhé.",
-      "intro": "Ở đây sẽ gợi ý các hoạt động ngoài màn hình (đi bộ, thể thao, đọc sách giấy, gặp bạn, sở thích...) để bạn chọn cái hợp mình. Phần này đang làm."
+      "demo": false,
+      "object": "Dạo vườn ngoài màn hình",
+      "enter": "Đây là khu vườn nắng nhẹ. Chạm vào một món đồ trong vườn, mình sẽ gợi ý một việc làm được ngay ngoài đời nhé.",
+      "hint": "Thử chạm vào quả bóng, xe đạp hay ghế mây xem. Mỗi món có một gợi ý nhỏ cho hôm nay."
     }
   ],
   "roomHint": "Đi tới chạm vào vật ở giữa phòng để bắt đầu nhé. Muốn đi chỗ khác thì đi về phía cửa ra.",

@@ -1,0 +1,127 @@
+{
+  "_ghiChu": "Toàn bộ chữ của phòng Hiểu cơ chế (gian triển lãm). Mỗi hiện vật có trường nguon. Không dùng: dopamine, thụ thể, chứng minh, nghiện. Chỉnh chữ ở đây, không cần sửa mã.",
+  "intro": [
+    "Chào mừng đến gian triển lãm nhỏ của mình! Ở đây có bốn hiện vật cử động được, mình sẽ kể từng cái.",
+    "Chạm vào hiện vật có vòng sáng vàng để xem nó chạy. Vòng sáng mềm trên sàn chỉ hiện vật kế tiếp, đi từ trái sang phải nhé.",
+    "Mình không phải bác sĩ và không chấm điểm bạn. Đây chỉ là mô hình giúp hiểu cách ứng dụng hoạt động thôi."
+  ],
+  "exhibits": {
+    "scroll": {
+      "name": "1 · Cuộn không đáy",
+      "lines": [
+        "Đây là chiếc điện thoại khổng lồ. Thẻ video cứ trôi lên mãi, không có thẻ cuối cùng.",
+        "Cuốn sách bên cạnh thì có trang cuối, nên ta dễ nghĩ: xong rồi, mình dừng. Dòng video cuộn thì không có chỗ dừng tự nhiên như thế.",
+        "Nên xem lâu hơn dự định là chuyện có thể xảy ra với bất kỳ ai. Điều đó không có nghĩa là bạn yếu đuối nhé."
+      ],
+      "nguon": "S14: tổng quan 71 nghiên cứu về video ngắn (Psychological Bulletin 2025), chỉ nói dùng nhiều đi cùng chú ý kém hơn, đa số là mối liên hệ. Ý \"không có điểm dừng tự nhiên\" là mô tả cách thiết kế, không phải kết quả nghiên cứu."
+    },
+    "box": {
+      "name": "2 · Hộp bất ngờ",
+      "intro": "Đây là hộp bất ngờ. Mình kéo cần gạt thử vài lần nhé.",
+      "miss": [
+        "Lần này chưa có thẻ hay.",
+        "Lần này cũng chưa có gì."
+      ],
+      "hit": [
+        "Lần này ra một thẻ hay."
+      ],
+      "lines": [
+        "Để ý không: lúc có, lúc không, và mình không đoán trước được lần nào. Chuyện \"chưa biết lần sau\" có thể làm mình muốn kéo thêm.",
+        "Một số nhà nghiên cứu cho rằng video ngắn có nét giống cơ chế này. Đây mới là giả thuyết, chưa phải kết luận chắc cho từng người."
+      ],
+      "nguon": "Ferster và Skinner (1957), Schedules of Reinforcement: nguồn gốc khái niệm phần thưởng đến không đều. Việc video ngắn giống cơ chế này là GIẢ THUYẾT, nhóm chưa có bằng chứng riêng."
+    },
+    "tv": {
+      "name": "3 · Tự phát tiếp + chuông",
+      "lines": [
+        "Đây là TV tự phát tiếp. Hết video là có đếm ngược, rồi video sau tự chạy mà mình không phải bấm gì.",
+        "Còn chiếc chuông kia rung để gọi mình quay lại. Nhiều ứng dụng có hai tính năng này, và chúng dễ kéo mình ở lại hoặc quay lại.",
+        "Tin vui là cả hai đều tắt được. Mình gạt công tắc nhé: tắt tự phát, tắt thông báo."
+      ],
+      "nguon": "Mô tả tính năng phổ biến của ứng dụng (tự phát tiếp, thông báo). Tài liệu của nhóm chưa có nguồn nghiên cứu riêng cho phần này nên không nêu số liệu."
+    },
+    "mirror": {
+      "name": "4 · Gương gợi ý",
+      "intro": "Đây là gương gợi ý. Chạm vài thẻ chủ đề trên bục, rồi nhìn vào gương nhé.",
+      "first": "Gương vừa thêm vài thẻ giống chủ đề bạn chạm.",
+      "many": "Càng xem một kiểu, gương càng đưa nhiều thẻ giống thế. Dễ có cảm giác thế giới chỉ có từng ấy thứ thôi.",
+      "after": "Ứng dụng gợi ý theo những gì ta hay xem, chứ không phải bạn thiếu lựa chọn. Bạn có thể chủ động tìm chủ đề khác, gương sẽ đổi theo.",
+      "topics": [
+        {
+          "name": "Mèo",
+          "emoji": "🐱",
+          "color": "#f3c3a5"
+        },
+        {
+          "name": "Bóng đá",
+          "emoji": "⚽",
+          "color": "#a9d6c3"
+        },
+        {
+          "name": "Nấu ăn",
+          "emoji": "🍜",
+          "color": "#f1dc9b"
+        }
+      ],
+      "nguon": "Mô tả cách ứng dụng gợi ý nội dung theo lịch sử xem (phổ biến). Tài liệu của nhóm chưa có nguồn nghiên cứu riêng cho phần này nên không nêu số liệu."
+    },
+    "final": {
+      "name": "5 · Mình làm gì được",
+      "lines": [
+        "Vậy mình làm được gì? Có vài việc nhỏ thôi: tắt tự phát, tắt thông báo, và lướt có hẹn giờ bằng đồng hồ cát.",
+        "Không cần làm hết một lần. Chọn một việc thử trong tuần, xem có hợp với mình không.",
+        "Nếu bạn thấy khó kiểm soát hoặc đang lo lắng, hãy nói với thầy cô hoặc người lớn bạn tin, hoặc gọi 111. Muốn thử tiếp thì chạm biển chỉ đường nhé."
+      ],
+      "done": "Bạn đã đi hết vòng triển lãm rồi, cảm ơn bạn đã ghé! Khi muốn đi tiếp, chạm biển chỉ đường hoặc ra sảnh nhé.",
+      "nguon": "Gợi ý thực hành thông thường (tắt tự phát, tắt thông báo, hẹn giờ), chưa có thử nghiệm riêng trong tài liệu của nhóm nên chỉ để bạn tự thử. 111 là tổng đài quốc gia bảo vệ trẻ em."
+    }
+  },
+  "labels": {
+    "autoplayOff": "Tự phát: TẮT",
+    "notifOff": "Thông báo: TẮT",
+    "hourglass": "Đồng hồ cát",
+    "switch": "Tự phát",
+    "book": "Sách có trang cuối",
+    "seen": "Đã xem",
+    "end": "Hết",
+    "hitText": "Video hay",
+    "missText": "Chưa có gì",
+    "nextVideo": "Video tiếp theo",
+    "stoppedHere": "Đã dừng ở đây",
+    "tapRead": "Chạm để đọc"
+  },
+  "board": {
+    "name": "Nguồn tham khảo",
+    "title": "Nguồn tham khảo của gian triển lãm",
+    "intro": "Nhóm D-RESET chưa có kết quả thực nghiệm riêng. Dưới đây là nguồn cho từng hiện vật và mức chắc chắn, để bạn tự kiểm tra.",
+    "items": [
+      {
+        "ten": "1 · Cuộn không đáy",
+        "nguon": "Tổng quan 71 nghiên cứu về video ngắn, Psychological Bulletin 151(9), 1125-1146 (2025), doi 10.1037/bul0000498.",
+        "muc": "Dùng nhiều video ngắn đi cùng chú ý và kiểm soát xung động kém hơn; đa số là mối liên hệ, chưa chứng minh nguyên nhân. Ý \"không có điểm dừng tự nhiên\" là mô tả cách thiết kế."
+      },
+      {
+        "ten": "2 · Hộp bất ngờ",
+        "nguon": "Ferster và Skinner (1957), Schedules of Reinforcement.",
+        "muc": "Nguồn gốc khái niệm phần thưởng đến không đều. Việc video ngắn giống cơ chế này là giả thuyết, chưa phải kết luận."
+      },
+      {
+        "ten": "3 · Tự phát tiếp + chuông",
+        "nguon": "Mô tả tính năng thường gặp của ứng dụng.",
+        "muc": "Chưa có nguồn nghiên cứu riêng trong tài liệu của nhóm; không nêu số liệu."
+      },
+      {
+        "ten": "4 · Gương gợi ý",
+        "nguon": "Mô tả cách ứng dụng gợi ý nội dung theo lịch sử xem.",
+        "muc": "Chưa có nguồn nghiên cứu riêng trong tài liệu của nhóm; không nêu số liệu."
+      },
+      {
+        "ten": "5 · Mình làm gì được",
+        "nguon": "Gợi ý thực hành thông thường. Tài liệu liên quan: Castelo và cs. (2025), PNAS Nexus 4(2), doi 10.1093/pnasnexus/pgaf017.",
+        "muc": "Ở người lớn, một thử nghiệm ngẫu nhiên thấy chặn internet di động 2 tuần liên quan tới chú ý và tâm trạng tốt hơn. Đó là chặn toàn bộ internet, không riêng video ngắn, chưa chắc áp dụng cho học sinh; chưa có thử nghiệm đáng tin cho riêng việc giảm video ngắn."
+      }
+    ],
+    "foot": "Nếu bạn thấy khó tập trung, lo âu hoặc mệt kéo dài, hãy nói chuyện với thầy cô hoặc người lớn bạn tin, hoặc gọi tổng đài 111."
+  },
+  "back": "Chào mừng bạn quay lại gian triển lãm! Chạm hiện vật có vòng sáng vàng để xem tiếp nhé."
+}

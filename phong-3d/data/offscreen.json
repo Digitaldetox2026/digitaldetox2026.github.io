@@ -1,0 +1,73 @@
+{
+  "intro": "Đây là khu vườn nắng nhẹ. Chạm vào một món đồ trong vườn, mình sẽ gợi ý một việc làm được ngay ngoài đời nhé.",
+  "hint": "Thử chạm vào quả bóng, xe đạp hay ghế mây xem. Mỗi món có một gợi ý nhỏ cho hôm nay.",
+  "items": [
+    {
+      "id": "sach", "name": "Đọc sách giấy", "icon": "📖", "tag": "Đọc sách",
+      "suggestions": [
+        "Chọn một cuốn sách giấy bạn thích, đọc thử 10 phút ở chỗ có ánh sáng tự nhiên nhé.",
+        "Để điện thoại ở phòng khác rồi đọc vài trang. Đọc xong, kể lại cho ai đó một chi tiết bạn nhớ.",
+        "Chưa có sách? Mượn bạn bè hoặc thư viện trường một cuốn mỏng cũng được."
+      ],
+      "chon": "Chốt nhé: hôm nay bạn thử đọc vài trang sách giấy."
+    },
+    {
+      "id": "xe", "name": "Đạp xe hoặc đi bộ", "icon": "🚲", "tag": "Đạp xe",
+      "suggestions": [
+        "Thử đạp xe một vòng quanh xóm 15 phút nhé. Nhớ đội mũ bảo hiểm và đi nơi an toàn.",
+        "Đi bộ quanh khu nhà 10 phút, thử đếm xem bạn nghe được mấy loại âm thanh.",
+        "Một số nghiên cứu nhỏ cho thấy đi dạo gần cây xanh có thể giúp đầu óc thư thái hơn. Bạn thử xem có đúng với mình không nhé."
+      ],
+      "nguon": "S3, S4",
+      "chon": "Chốt nhé: hôm nay bạn đạp xe hoặc đi bộ một chút ngoài trời."
+    },
+    {
+      "id": "bong", "name": "Thể thao", "icon": "⚽", "tag": "Chơi bóng",
+      "suggestions": [
+        "Rủ một người bạn ra sân, chuyền bóng với nhau 15 phút nhé.",
+        "Khởi động nhẹ rồi chạy bộ chậm 10 phút, vừa sức bạn thôi.",
+        "Mang giày thoải mái, mang theo nước. Thấy mệt thì nghỉ, không cần cố."
+      ],
+      "chon": "Chốt nhé: hôm nay bạn vận động một chút, vừa sức mình."
+    },
+    {
+      "id": "ve", "name": "Vẽ hoặc sở thích", "icon": "🎨", "tag": "Vẽ",
+      "suggestions": [
+        "Lấy giấy bút, vẽ thứ bạn nhìn thấy ngoài cửa sổ trong 10 phút. Không cần đẹp, chỉ cần vui.",
+        "Thử một sở thích làm bằng tay: gấp giấy, đan, chơi đàn hoặc nấu một món đơn giản.",
+        "Viết hoặc vẽ ra ba điều bạn thấy dễ chịu hôm nay."
+      ],
+      "chon": "Chốt nhé: hôm nay bạn làm một việc bằng đôi tay."
+    },
+    {
+      "id": "picnic", "name": "Gặp bạn bè, gia đình", "icon": "🧺", "tag": "Picnic",
+      "suggestions": [
+        "Nhắn rủ một người bạn hoặc người thân đi uống nước, vừa nói chuyện vừa để điện thoại trong túi.",
+        "Ăn một bữa cùng gia đình, để điện thoại ở xa. Hỏi nhau hôm nay có chuyện gì vui.",
+        "Hẹn bạn bè một buổi dã ngoại nhỏ ở công viên gần nhà, mỗi người mang một món."
+      ],
+      "chon": "Chốt nhé: hôm nay bạn dành thời gian cho một người thật."
+    },
+    {
+      "id": "cay", "name": "Chăm cây hoặc việc nhà", "icon": "🪴", "tag": "Chăm cây",
+      "suggestions": [
+        "Tưới cây rồi nhìn kỹ lá một chút, xem có lá mới nào chưa.",
+        "Dọn góc học tập 10 phút. Làm xong nhìn gọn gàng sẽ dễ chịu lắm.",
+        "Giúp gia đình một việc nhỏ như phơi quần áo hoặc rửa chén, rồi xem mình thấy sao."
+      ],
+      "chon": "Chốt nhé: hôm nay bạn chăm một việc nhỏ ở nhà."
+    }
+  ],
+  "ask": {
+    "q": "Hôm nay bạn muốn thử việc nào?",
+    "later": "Mình đi dạo thêm đã",
+    "next": "Tiếp tục"
+  },
+  "bye": {
+    "line": "Giờ mình tắt màn hình và làm thật nhé, vườn thật đẹp hơn vườn này nhiều.",
+    "care": "Nếu dạo này bạn thấy nặng nề, hãy kể với thầy cô hoặc người lớn bạn tin. Cần gấp thì gọi 111.",
+    "goodbye": "Tạm biệt Reset",
+    "stay": "Ở lại vườn thêm chút",
+    "after": "Hẹn gặp lại bạn nhé!"
+  }
+}

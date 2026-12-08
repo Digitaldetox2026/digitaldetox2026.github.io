@@ -10,5 +10,7 @@ const OPENERS = {
 export function openRoom(ctx, room) {
   const fn = OPENERS[room.id];
   if (fn) return fn(ctx, room);
+  const v = ctx.variant(room.id); // phòng có nội thất riêng trong rooms3d/ (vd. 4 phòng làm tiếp) tự giới thiệu
+  if (v) return v.intro();
   return openDemo(ctx, room);
 }

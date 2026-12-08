@@ -2,7 +2,9 @@
 // Chạm ghế bên trái để ngồi (camera hạ thấp), Reset ngồi ghế đối diện. Gợi ý theo mức hiện thành biển chỉ đường (signposts.js).
 import * as THREE from 'three';
 import { manifest } from '../assets.js';
-import { mat, label, proxy, woodTex, armchair, roundTable, pottedPlant, glow, lightPool, faceYaw } from './parts.js';
+import { mat, label, proxy, go, vai, armchair, roundTable, pottedPlant, glow, lightPool, faceYaw } from './parts.js';
+import { vatLieu, hopBo, bongMem } from '../real/vatlieu.js';
+import { mergeGeometries } from '../../vendor/BufferGeometryUtils.js';
 
 const HALF = 8;
 export const SEAT_P = { x: -1.3, z: -2.0 };   // ghế của người chơi
@@ -46,9 +48,7 @@ export function buildTalkProps({ built, ctx, on }) {
   const pi = built.obstacles.indexOf(built.parts.pedObstacle); if (pi >= 0) built.obstacles.splice(pi, 1);
   for (const p of built.parts.plants) p.group.visible = false;
 
-  /* sàn gỗ, thảm tròn, trần kem có xà gỗ */
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(15.8, 15.8).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: woodTex(), roughness: 0.8, color: 0xf2dcc0 }));
-  floor.position.y = 0.012; group.add(floor);
+  /* sàn gỗ, trần và xà dùng vỏ phòng chung (room3d.js); ở đây chỉ có thảm */
   const rugTex = (() => {
     const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d');
     g.fillStyle = '#f1e3c8'; g.beginPath(); g.arc(128, 128, 126, 0, 6.3); g.fill();
@@ -56,12 +56,10 @@ export function buildTalkProps({ built, ctx, on }) {
     g.strokeStyle = '#8fb59a'; g.lineWidth = 5; g.beginPath(); g.arc(128, 128, 94, 0, 6.3); g.stroke();
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
   })();
-  const rug = new THREE.Mesh(new THREE.CircleGeometry(3.2, 40).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: rugTex, roughness: 1, transparent: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+  const rug = new THREE.Mesh(new THREE.CircleGeometry(3.2, 40).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: rugTex, roughness: 1, transparent: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, emissive: 0x3a2a1a, emissiveIntensity: 0.4 }));
   rug.position.set(TABLE.x, 0.02, TABLE.z); group.add(rug);
-  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(16.6, 16.6).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xf6ead8, roughness: 1 }));
-  ceil.position.y = 4.19; group.add(ceil);
-  const beamM = mat(0x8a5a33, 0.85);
-  for (const x of [-4.8, 0, 4.8]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.3, 16.4), beamM); b.position.set(x, 4.04, 0); group.add(b); }
+  { const eg = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.012, 4, 64).rotateX(Math.PI / 2), mat(0xe9d9bb, 1)); eg.position.set(TABLE.x, 0.025, TABLE.z); group.add(eg); }
+  const beamM = vatLieu('goToi', [1, 1]);
 
   /* hai cửa sổ trên tường sau nhìn ra vườn (ảnh vẽ), khung gỗ, thanh chia */
   [[-5.0, 11], [5.0, 23]].forEach(([x, seed]) => {
@@ -75,21 +73,25 @@ export function buildTalkProps({ built, ctx, on }) {
 
   /* kệ sách sát tường trái */
   { const sh = new THREE.Group(); sh.position.set(-HALF + 0.22, 0, -3.6); group.add(sh);
-    const frame = new THREE.Mesh(new THREE.BoxGeometry(0.4, 2.5, 4.0), mat(0x8a5a33, 0.85)); frame.position.y = 1.25; sh.add(frame);
+    const frame = new THREE.Mesh(hopBo(0.4, 2.5, 4.0, 0.02), go(0xd9b48a, [1, 2])); frame.position.y = 1.25; sh.add(frame);
     let s = 9; const r = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+    const byCol = [];   // sách cùng màu gộp thành một khối hình (đỡ lệnh vẽ)
     const cols = [0xc9805f, 0x6f9fb5, 0xe3c46b, 0x8fb59a, 0xb58fb5, 0xd9d2c3];
     for (let row = 0; row < 4; row++) {
-      const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.05, 3.8), mat(0x5b3d26, 0.9)); shelf.position.set(0.02, 0.32 + row * 0.6, 0); sh.add(shelf);
+      const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.05, 3.8), go(0xa07a58, [3, 1])); shelf.position.set(0.02, 0.32 + row * 0.6, 0); sh.add(shelf);
       let z = -1.8;
-      while (z < 1.7) { const w = 0.1 + r() * 0.1, h = 0.34 + r() * 0.14; const b = new THREE.Mesh(new THREE.BoxGeometry(0.26, h, w), mat(cols[Math.floor(r() * cols.length)], 0.9)); b.position.set(0.1, 0.35 + row * 0.6 + h / 2, z + w / 2); sh.add(b); z += w + 0.01; }
+      while (z < 1.7) { const w = 0.1 + r() * 0.1, h = 0.34 + r() * 0.14, ci = Math.floor(r() * cols.length); (byCol[ci] = byCol[ci] || []).push(new THREE.BoxGeometry(0.26, h, w).translate(0.1, 0.35 + row * 0.6 + h / 2, z + w / 2)); z += w + 0.01; }
     }
+    byCol.forEach((gs, ci) => { if (gs) sh.add(new THREE.Mesh(mergeGeometries(gs), vai('#' + cols[ci].toString(16).padStart(6, '0'), 0.1))); });
   }
+
+  { const sb = bongMem(1.6, 4.6, 0.5); sb.position.set(-HALF + 0.85, 0.014, -3.6); group.add(sb); }
 
   /* bàn tròn gỗ thấp + cốc trà + sách */
   const table = roundTable(0.78); table.position.set(TABLE.x, 0, TABLE.z); group.add(table);
   addObs(TABLE.x, TABLE.z, 0.95);
-  { const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.055, 0.1, 12), mat(0xf3e2c4, 0.5)); cup.position.set(0.28, 0.61, 0.1); table.add(cup);
-    const book = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.05, 0.25), mat(0x6f9fb5, 0.9)); book.position.set(-0.28, 0.6, -0.05); book.rotation.y = 0.5; table.add(book); }
+  { const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.045, 0.09, 16), mat(0xf3e2c4, 0.4)); cup.position.set(0.28, 0.635, 0.1); table.add(cup);
+    const book = new THREE.Mesh(hopBo(0.34, 0.05, 0.25, 0.008), vai('#6f9fb5', 0.1)); book.position.set(-0.28, 0.615, -0.05); book.rotation.y = 0.5; table.add(book); }
 
   /* hai ghế bành đặt chéo, mặt hướng vào nhau */
   const mkChair = (pos, other, fabric) => {
@@ -106,7 +108,7 @@ export function buildTalkProps({ built, ctx, on }) {
 
   /* bàn phụ + đèn bàn ánh ấm (vầng sáng giả, không dùng đèn thật cho nhẹ máy) */
   { const sx = SEAT_P.x - 1.15, sz = SEAT_P.z - 1.0, st = new THREE.Group(); st.position.set(sx, 0, sz); group.add(st);
-    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.05, 20), mat(0xa56f3f, 0.7)); top.position.y = 0.62; st.add(top);
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.05, 24), go(0xe0b88a)); top.position.y = 0.62; st.add(top); st.add(bongMem(1.1, 1.1, 0.45));
     for (const [lx, lz] of [[-0.2, -0.2], [0.2, -0.2], [-0.2, 0.2], [0.2, 0.2]]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.02, 0.6, 6), beamM); l.position.set(lx, 0.3, lz); st.add(l); }
     const lb = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.08, 12), mat(0x5b3d26, 0.7)); lb.position.y = 0.68; st.add(lb);
     const post = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.34, 6), mat(0x5b3d26, 0.7)); post.position.y = 0.88; st.add(post);

@@ -1,8 +1,8 @@
 // Đồ dùng chung cho nội thất các phòng (rooms3d/): vật liệu, nhãn chữ, ván gỗ, ghế bành, bàn tròn, cây chậu, vầng sáng.
 // Chỉ dùng hình khối đơn giản (low-poly) và hình vẽ trong máy; không có file ngoài.
 import * as THREE from 'three';
-import { textPlane } from '../scene.js';
-import { loadModel } from '../assets.js';
+import { textPlane, chauGom, tanLa } from '../scene.js';
+import { vatLieu, vatLieuVua, hopBo, bongMem } from '../real/vatlieu.js';
 
 export const mat = (c, r = 0.85, extra = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, ...extra });
 
@@ -52,53 +52,54 @@ export function glow(color, size, opacity = 0.7) {
   s.scale.setScalar(size); return s;
 }
 
+let poolT = null;
 /** Vệt sáng ấm trên sàn/bàn (hình tròn mờ nằm phẳng). */
 export function lightPool(color, radius, opacity = 0.35) {
-  const m = new THREE.Mesh(new THREE.CircleGeometry(radius, 28).rotateX(-Math.PI / 2),
-    new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
-  return m;
+  if (!poolT) {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 64; const g = cv.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.5, 'rgba(255,255,255,.5)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = r; g.fillRect(0, 0, 64, 64); poolT = new THREE.CanvasTexture(cv);
+  }
+  return new THREE.Mesh(new THREE.PlaneGeometry(radius * 2, radius * 2).rotateX(-Math.PI / 2),
+    new THREE.MeshBasicMaterial({ map: poolT, color, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
 }
 
-/** Ghế bành: mặt trước ở -z, mặt ngồi cao 0,42. */
+/** Gỗ ván có vân thật, nhuộm màu (dùng chung vật liệu theo màu). */
+export const go = (tint = 0xffffff, lap = [1, 1]) => vatLieu('go', lap, { color: new THREE.Color(tint).multiplyScalar(1.4), emissive: 0x2a190c, emissiveIntensity: 0.35 });
+/** Vải có hạt (ghế, gối, thảm). */
+export const vai = (hex, hat = 0.14) => vatLieuVua(hex, { roughness: 1, hat, lap: [2, 2], emissive: 0.16 });
+const bo = (w, h, d, r, x, y, z, m, parent) => { const o = new THREE.Mesh(hopBo(w, h, d, r, 3), m); o.position.set(x, y, z); parent.add(o); return o; };
+
+/** Ghế bành bọc vải: mặt trước ở -z, mặt ngồi cao ~0,45, rộng 0,92. Đệm bo, tay vịn, chân gỗ thon, gối tựa, bóng mềm. */
 export function armchair(fabric = 0xc9805f, woodC = 0x7a4a28) {
-  const g = new THREE.Group(), f = mat(fabric, 0.95), w = mat(woodC, 0.8);
-  const base = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.2, 0.98), w); base.position.y = 0.18; g.add(base);
-  for (const [x, z] of [[-0.42, -0.42], [0.42, -0.42], [-0.42, 0.42], [0.42, 0.42]]) {
-    const l = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.035, 0.09, 8), w); l.position.set(x, 0.045, z); g.add(l);
+  const g = new THREE.Group(), hex = '#' + new THREE.Color(fabric).getHexString(), f = vai(hex), fd = vai('#' + new THREE.Color(fabric).multiplyScalar(0.85).getHexString()), w = go(new THREE.Color(woodC).lerp(new THREE.Color(0xffffff), 0.35));
+  g.add(bongMem(1.7, 1.7, 0.5));
+  for (const [x, z] of [[-0.38, -0.36], [0.38, -0.36], [-0.38, 0.36], [0.38, 0.36]]) {
+    const l = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.022, 0.16, 8), w); l.position.set(x, 0.08, z); l.rotation.set(z * 0.12, 0, -x * 0.12); g.add(l);
   }
-  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.14, 0.8), f); seat.position.set(0, 0.35, -0.03); g.add(seat);
-  const back = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.82, 0.18), f); back.position.set(0, 0.68, 0.42); back.rotation.x = -0.12; g.add(back);
-  for (const s of [-1, 1]) { const a = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.3, 0.92), f); a.position.set(s * 0.47, 0.43, -0.02); g.add(a); }
-  const pillow = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.3, 0.1), mat(0xf3e2c4, 0.95)); pillow.position.set(0.18, 0.62, 0.28); pillow.rotation.set(-0.2, 0.2, 0.15); g.add(pillow);
+  bo(0.92, 0.2, 0.9, 0.05, 0, 0.26, 0, fd, g);                       // khung ghế
+  bo(0.64, 0.14, 0.7, 0.06, 0, 0.42, -0.05, f, g);                    // đệm ngồi
+  const back = bo(0.92, 0.62, 0.2, 0.08, 0, 0.72, 0.38, f, g); back.rotation.x = -0.14;  // lưng tựa
+  for (const s of [-1, 1]) bo(0.15, 0.3, 0.84, 0.06, s * 0.385, 0.5, 0.0, f, g);          // tay vịn
+  const pil = bo(0.34, 0.32, 0.1, 0.05, 0.2, 0.68, 0.22, vai('#f1e3c8'), g); pil.rotation.set(-0.2, 0.25, 0.15);
   return g;
 }
 
-/** Bàn tròn gỗ thấp (mặt bàn cao 0,56). */
+/** Bàn tròn gỗ thấp (mặt bàn cao 0,56): mặt bo mép, chân trụ, đế tròn, vân gỗ thật. */
 export function roundTable(r = 0.78, color = 0xa56f3f) {
-  const g = new THREE.Group(), w = mat(color, 0.7);
-  const top = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.06, 28), w); top.position.y = 0.53; g.add(top);
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(r, 0.025, 6, 28).rotateX(Math.PI / 2), mat(0x7a4a28, 0.7)); rim.position.y = 0.56; g.add(rim);
-  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.16, 0.5, 12), mat(0x7a4a28, 0.8)); stem.position.y = 0.25; g.add(stem);
-  const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.5, 0.05, 20), mat(0x7a4a28, 0.8)); foot.position.y = 0.03; g.add(foot);
+  const g = new THREE.Group(), tint = new THREE.Color(color).lerp(new THREE.Color(0xffffff), 0.4), w = go(tint, [1, 1]), wd = go(new THREE.Color(0xb59676), [1, 1]);
+  g.add(bongMem(r * 2.9, r * 2.9, 0.5));
+  const top = new THREE.Mesh(new THREE.LatheGeometry([[0, 0.5], [r - 0.03, 0.5], [r, 0.52], [r, 0.57], [r - 0.03, 0.59], [0, 0.59]].map(([x, y]) => new THREE.Vector2(x, y)), 36), w); g.add(top);
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.14, 0.5, 14), wd); stem.position.y = 0.25; g.add(stem);
+  const foot = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [0.42, 0], [0.45, 0.02], [0.44, 0.05], [0.2, 0.08], [0, 0.08]].map(([x, y]) => new THREE.Vector2(x, y)), 24), wd); g.add(foot);
   return g;
 }
 
-/** Cây chậu: chậu đất nung + tán lá tròn; kenneyUrl (chữ hoặc lời hứa ra chữ) có thì đổi sang mô hình đẹp hơn (tải lỗi thì giữ bản dựng sẵn). */
-export function pottedPlant(h = 1.3, kenneyUrl = null) {
+/** Cây chậu: chậu gốm bo + tán lá thật (kenneyUrl không còn dùng, giữ cho khỏi đổi chỗ gọi). */
+export function pottedPlant(h = 1.3) {
   const g = new THREE.Group();
-  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.22, 0.45, 10), mat(0xc2693c, 0.85)); pot.position.y = 0.225; g.add(pot);
-  const soil = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.03, 10), mat(0x4a3322, 1)); soil.position.y = 0.45; g.add(soil);
-  const leaves = new THREE.Group(); g.add(leaves);
-  [[0, 0.95, 0, 0.42], [-0.2, 0.75, 0.1, 0.3], [0.22, 0.8, -0.1, 0.32], [0.05, 1.2, 0.1, 0.28]].forEach(([x, y, z, r], i) => {
-    const s = new THREE.Mesh(new THREE.IcosahedronGeometry(r * (h / 1.3), 1), mat(i % 2 ? 0x4fa764 : 0x3f9456, 0.9)); s.position.set(x, y * (h / 1.3), z); leaves.add(s);
-  });
-  if (kenneyUrl) {
-    Promise.resolve(kenneyUrl).then((u) => (u ? loadModel(u + 'plant_bushLarge.glb') : null)).then((src) => {
-      if (!src) return;
-      const m = src.clone(true), box = new THREE.Box3().setFromObject(m), k = (h - 0.4) / Math.max(0.01, box.getSize(new THREE.Vector3()).y);
-      m.scale.setScalar(k); m.position.y = 0.43 - box.min.y * k;
-      g.remove(leaves); g.add(m);
-    });
-  }
+  const pot = chauGom(0.3, 0.46, '#d9a07a'); g.add(pot);
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.02, h * 0.5, 5), new THREE.MeshStandardMaterial({ color: 0x4a3a22 })); st.position.y = 0.45 + h * 0.25; g.add(st);
+  const leaf = tanLa(h * 0.95); leaf.position.y = 0.42; g.add(leaf);
   return g;
 }

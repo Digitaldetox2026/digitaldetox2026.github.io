@@ -1,0 +1,64 @@
+{
+  "_ghiChu": "Mọi chữ của phòng Thói quen nằm ở đây để dễ duyệt và sửa. Trường nguon: S12 = Gollwitzer & Sheeran (2006), Sheeran, Listrom, Gollwitzer (2024) (kế hoạch Nếu... thì...). Không lưu gì ngoài máy người dùng.",
+  "intro": "Chào bạn! Đây là góc học nhỏ của mình. Làm một việc nhỏ đều đặn thường dễ hơn làm một việc lớn một lần. Chạm vào đồ vật trên kệ để chọn việc, rồi chạm một đồng hồ cát nhé.",
+  "introBack": "Chào mừng bạn quay lại! Hũ của bạn đang có {n} viên bi. Bạn cứ đi thong thả, chạm đồ vật nào bạn muốn nhé.",
+  "hint": "Chạm đồ vật trên kệ để chọn việc nhỏ, chạm đồng hồ cát để chọn số phút, chạm hũ thủy tinh khi bạn làm xong việc ngoài đời nhé.",
+  "far": "Đi lại gần hơn một chút rồi chạm nhé.",
+
+  "items": [
+    { "id": "giay", "label": "Đi bộ", "action": "đi bộ", "say": "Đôi giày chạy: đi bộ hay chạy nhẹ đều được. Bạn chọn thêm một đồng hồ cát nhé." },
+    { "id": "sach", "label": "Đọc sách", "action": "đọc sách giấy", "say": "Sách giấy: không thông báo, không quảng cáo. Bạn chọn thêm một đồng hồ cát nhé." },
+    { "id": "tap", "label": "Vận động", "action": "vận động", "say": "Vận động nhẹ cho người thoải mái hơn. Bạn chọn thêm một đồng hồ cát nhé." },
+    { "id": "cay", "label": "Chăm cây", "action": "chăm cây, làm việc nhà", "say": "Tưới cây hay dọn góc nhỏ đều là việc tốt. Bạn chọn thêm một đồng hồ cát nhé." },
+    { "id": "thich", "label": "Sở thích", "action": "làm điều mình thích (vẽ, chơi nhạc)", "say": "Vẽ, chơi nhạc, hay gì bạn thích cũng được. Bạn chọn thêm một đồng hồ cát nhé." }
+  ],
+
+  "glasses": [
+    { "minutes": 5, "label": "5 phút" },
+    { "minutes": 10, "label": "10 phút" },
+    { "minutes": 20, "label": "20 phút" }
+  ],
+  "glassFirst": "Mình ghi lại rồi: {minutes} phút. Bạn chọn thêm một việc trên kệ nhé.",
+  "chosen": "Mình ghi lại rồi: {action}, {minutes} phút. Bạn làm khi nào cũng được, nhớ chạm vào hũ khi xong nhé.",
+  "chosenMini": "Việc nhỏ cũng là việc thật. Làm được 5 phút đã là một bước tốt rồi.",
+
+  "plan": {
+    "needPick": "Bạn chọn một việc trên kệ và một đồng hồ cát trước nhé, mình sẽ giúp bạn ghép thành kế hoạch.",
+    "ask": "Có một cách nhỏ: nối việc mới với việc bạn đã làm mỗi ngày, theo kiểu \"Nếu... thì...\". Lên kế hoạch cụ thể như vậy có thể giúp dễ bắt đầu hơn. Bạn muốn làm {action} {minutes} phút vào lúc nào?",
+    "triggers": [
+      { "id": "an-toi", "label": "Ăn tối xong", "text": "ăn tối xong" },
+      { "id": "tan-hoc", "label": "Tan học về nhà", "text": "tan học về nhà" },
+      { "id": "thuc-day", "label": "Thức dậy", "text": "thức dậy" },
+      { "id": "lam-bai", "label": "Làm bài xong", "text": "làm bài xong" }
+    ],
+    "confirm": "Kế hoạch của bạn: Nếu {trigger} thì mình {action} {minutes} phút. Bạn thấy ổn không?",
+    "ok": "Ổn rồi",
+    "redo": "Chọn lại",
+    "later": "Để sau",
+    "close": "Cảm ơn Reset",
+    "saved": "Mình dán lên bảng rồi nhé. Nếu hôm nào chưa làm được cũng không sao, ngày mai thử lại. Nếu bạn thấy mệt hay buồn kéo dài, hãy nói với thầy cô hoặc người lớn bạn tin; cần thì gọi 111.",
+    "boardTitle": "Nếu... thì...",
+    "boardEmpty": "Chạm để nối một việc nhỏ với giờ bạn đã quen",
+    "boardLine": "Nếu {trigger} thì mình {action} {minutes} phút.",
+    "nguon": "S12"
+  },
+
+  "jar": {
+    "label": "Hũ bi",
+    "drop": [
+      "Một viên bi vào hũ rồi. Mình thấy bạn đã bắt đầu.",
+      "Cạch. Thêm một viên nữa, cảm ơn bạn đã làm việc nhỏ đó.",
+      "Ghi nhận một việc nhỏ đã xong. Bạn nghỉ một chút nhé."
+    ],
+    "dayLimit": 3,
+    "dayFull": "Hôm nay hũ đã có 3 viên rồi. Bạn nghỉ ngơi, mai mình thêm tiếp nhé.",
+    "jarFull": "Hũ đã đầy rồi! Bạn có thể kể cho thầy cô hoặc bạn bè nghe về những việc nhỏ mình đã làm.",
+    "countNote": "Hũ đang có {n} viên bi. Không có gì phải vội, và quên một hôm cũng không sao.",
+    "max": 60
+  },
+
+  "phone": {
+    "label": "Điện thoại",
+    "say": "Đây là cách đặt giới hạn thời gian dùng ứng dụng trên điện thoại. Mình mở hướng dẫn cho bạn nhé."
+  }
+}
