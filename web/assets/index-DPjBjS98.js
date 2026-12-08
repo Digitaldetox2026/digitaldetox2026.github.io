@@ -13325,6 +13325,186 @@ function le() {
   return `${e.getFullYear()}-${String(e.getMonth() + 1).padStart(2, `0`)}-${String(e.getDate()).padStart(2, `0`)}`;
 }
 // 2026-11-09 (W4): mục "Hướng dẫn điện thoại" trong Cẩm nang. Dữ liệu data/phone-guide.json (cùng nguồn với phòng 3D).
+const BRAIN_GAMES = [
+  {
+    id: `renluyen`,
+    name: `Trò chơi rèn luyện trí não`,
+    tag: `3 trò chơi ngắn`,
+    url: `https://sites.google.com/view/trochoi-renluyentrinao/full-page-embed`,
+    desc: `Ba trò chơi chibi ngắn do nhóm D-RESET làm: Phanh Não (bấm hay nhịn, khoảng 30 giây), Bập Bênh Dopamine (8 lượt) và Mạch Tập Trung (nối 10 ngôi sao, có yếu tố gây nhiễu). Chỉ để trải nghiệm và tự quan sát, không phải bài kiểm tra.`,
+    chips: [`Phanh Não`, `Bập Bênh Dopamine`, `Mạch Tập Trung`],
+  },
+  {
+    id: `brainspark`,
+    name: `BrainSpark - mở rộng tư duy`,
+    tag: `2 trò chơi tư duy`,
+    url: `https://sites.google.com/view/brainsparkvnmtduy/full-page-embed`,
+    desc: `Vườn ươm tư duy với Brain Out (tìm vật ẩn, kéo thả và lật kèo qua 8 màn) và Sudoku Sắc Màu (bảng 9x9, 3 cấp độ, có ghi chú bút chì và gợi ý). Chơi khi muốn đổi nhịp, không thay cho giờ nghỉ hay giờ ngủ.`,
+    chips: [`Brain Out`, `Sudoku Sắc Màu`],
+  },
+];
+function BrainGames() {
+  const J = G.jsx,
+    X = G.jsxs;
+  return X(`section`, {
+    className: `dr-bg-wrap`,
+    id: `brain-games`,
+    children: [
+      X(`div`, {
+        className: `dr-bg-head`,
+        children: [
+          J(`h3`, { children: `Trò chơi rèn luyện trí não` }),
+          J(`p`, {
+            children: `Hai trang trò chơi khác của nhóm. Trang trò chơi mở ở tab mới (Google Sites không cho nhúng vào trang này); chơi xong bạn đóng tab để quay lại.`,
+          }),
+        ],
+      }),
+      J(`div`, {
+        className: `dr-bg-grid`,
+        children: BRAIN_GAMES.map((g) =>
+          X(
+            `article`,
+            {
+              className: `dr-bg-card`,
+              children: [
+                J(`p`, { className: `dr-bg-tag`, children: g.tag }),
+                J(`h4`, { children: g.name }),
+                J(`p`, { className: `dr-bg-desc`, children: g.desc }),
+                J(`ul`, { className: `dr-bg-chips`, children: g.chips.map((c) => J(`li`, { children: c }, c)) }),
+                J(`a`, {
+                  className: `dr-bg-open`,
+                  href: g.url,
+                  target: `_blank`,
+                  rel: `noopener noreferrer`,
+                  children: `Mở ở tab mới`,
+                }),
+              ],
+            },
+            g.id,
+          ),
+        ),
+      }),
+      J(`p`, {
+        className: `dr-bg-note`,
+        children: `Chơi xong thấy mệt hoặc căng thẳng thì nghỉ một lúc. Nếu bạn buồn hoặc lo kéo dài, hãy nói với thầy cô hoặc người lớn tin cậy, hoặc gọi 111.`,
+      }),
+    ],
+  });
+}
+const BOOK_NEEDS = [
+  [`tap-trung`, `Khó tập trung khi học`],
+  [`bot-luot`, `Muốn bớt lướt, bớt dùng điện thoại`],
+  [`thoi-quen`, `Muốn xây thói quen tốt`],
+  [`cang-thang`, `Hay căng thẳng, lo lắng`],
+  [`giac-ngu`, `Hay thức khuya vì điện thoại`],
+  [`ket-noi`, `Muốn gắn kết bạn bè, gia đình hơn`],
+  [`cam-hung`, `Muốn đọc nhẹ nhàng, có cảm hứng`],
+];
+function BookNeeds() {
+  const J = G.jsx,
+    X = G.jsxs,
+    [books, setBooks] = (0, _.useState)(null),
+    [sel, setSel] = (0, _.useState)([]);
+  (0, _.useEffect)(() => {
+    let live = !0;
+    const load = (u) =>
+      fetch(u, { cache: `no-store` })
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((d) => (Array.isArray(d) ? d : d && Array.isArray(d.books) ? d.books : []))
+        .catch(() => []);
+    Promise.all([load(`/api/books`), load(`data/sach-goi-y.json`)]).then(([a, b]) => {
+      if (live) setBooks([...a.map((x) => ({ ...x, own: !0 })), ...b].filter((x) => Array.isArray(x.needs)));
+    });
+    return () => {
+      live = !1;
+    };
+  }, []);
+  const toggle = (k) => {
+    W.playClick();
+    setSel((s) => (s.includes(k) ? s.filter((x) => x !== k) : [...s, k]));
+  };
+  const shown =
+    books && sel.length
+      ? books
+          .map((b) => ({ b, n: b.needs.filter((k) => sel.includes(k)).length }))
+          .filter((x) => x.n > 0)
+          .sort((p, q) => q.n - p.n)
+          .map((x) => x.b)
+      : [];
+  const goCard = (id) => {
+    const el = document.getElementById(`book-card-` + id);
+    el && el.scrollIntoView({ behavior: `smooth`, block: `center` });
+  };
+  return X(`section`, {
+    className: `dr-bn`,
+    children: [
+      J(`h4`, { className: `dr-bn-h`, children: `Gợi ý sách theo điều bạn đang cần` }),
+      J(`p`, {
+        className: `dr-bn-sub`,
+        children: `Chọn một hoặc vài điều bên dưới. Đây chỉ là gợi ý đọc, không phải đánh giá hay chẩn đoán về bạn.`,
+      }),
+      J(`div`, {
+        className: `dr-bn-chips`,
+        children: BOOK_NEEDS.map(([k, t]) =>
+          J(`button`, { type: `button`, className: `dr-bn-chip` + (sel.includes(k) ? ` is-on` : ``), onClick: () => toggle(k), 'aria-pressed': sel.includes(k), children: t }, k),
+        ),
+      }),
+      sel.length === 0
+        ? J(`p`, { className: `dr-bn-empty`, children: books === null ? `Đang tải danh sách...` : `Bấm vào một điều ở trên để xem sách gợi ý.` })
+        : shown.length === 0
+          ? J(`p`, { className: `dr-bn-empty`, children: `Chưa có sách nào cho lựa chọn này. Bạn thử chọn thêm một điều khác.` })
+          : J(`div`, {
+              className: `dr-bn-list`,
+              children: shown.map((b) =>
+                X(
+                  `article`,
+                  {
+                    className: `dr-bn-card`,
+                    children: [
+                      b.coverImage ? J(`img`, { className: `dr-bn-cover`, src: b.coverImage, alt: `Bìa sách ` + b.title, loading: `lazy` }) : null,
+                      X(`div`, {
+                        className: `dr-bn-body`,
+                        children: [
+                          J(`h5`, { children: b.title }),
+                          J(`p`, {
+                            className: `dr-bn-meta`,
+                            children: [b.author, b.publisherVN, b.year].filter(Boolean).join(` · `),
+                          }),
+                          J(`p`, { className: `dr-bn-sum`, children: b.summary || b.description }),
+                          b.whyRead ? X(`p`, { className: `dr-bn-why`, children: [J(`strong`, { children: `Vì sao nên đọc: ` }), b.whyRead] }) : null,
+                          b.pdf && b.pdf.file
+                            ? X(`div`, {
+                                className: `dr-bn-act`,
+                                children: [
+                                  J(`a`, { className: `dr-bg-open`, href: `books/` + b.pdf.file, target: `_blank`, rel: `noopener noreferrer`, children: `Đọc PDF` }),
+                                  J(`span`, { className: `dr-bn-lic`, children: [`Giấy phép: `, b.pdf.license, ``].join(``) }),
+                                  b.pdf.source ? J(`a`, { className: `dr-bn-src`, href: b.pdf.source, target: `_blank`, rel: `noopener noreferrer`, children: `Nguồn` }) : null,
+                                ],
+                              })
+                            : b.own
+                              ? J(`div`, {
+                                  className: `dr-bn-act`,
+                                  children: J(`button`, { type: `button`, className: `dr-bg-open`, onClick: () => goCard(b.id), children: `Xem trong thư viện bên dưới` }),
+                                })
+                              : J(`p`, {
+                                  className: `dr-bn-find`,
+                                  children: [b.buyOrBorrow ? `` : `Tìm ở thư viện trường hoặc nhà sách.`, ...(b.buyOrBorrow ? String(b.buyOrBorrow).replace(new RegExp('[^.]*chưa xác minh[^.]*[.] ?', 'g'), '').split(new RegExp('(https?://[^ ]*[^ .,;)])')).map((s, i) => (i % 2 ? J(`a`, { className: `dr-bn-src`, href: s, target: `_blank`, rel: `noopener noreferrer`, children: s }, i) : s)) : [])],
+                                }),
+                        ],
+                      }),
+                    ],
+                  },
+                  b.id,
+                ),
+              ),
+            }),
+      J(`p`, {
+        className: `dr-bn-note`,
+        children: `Nếu bạn thấy buồn hoặc lo kéo dài, hãy nói với thầy cô hoặc người lớn tin cậy, hoặc gọi 111. Sách chỉ giúp tham khảo, không thay cho sự giúp đỡ của người lớn.`,
+      }),
+    ],
+  });
+}
 function PhoneGuide() {
   const J = G.jsx,
     X = G.jsxs,
@@ -40079,6 +40259,7 @@ var Jd = ({
                     }),
                 ],
               }),
+              (0, G.jsx)(BookNeeds, {}),
               (0, G.jsx)(`div`, {
                 className: `grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6`,
                 children: e.map((e) => {
@@ -43292,6 +43473,7 @@ var Jd = ({
                 }),
               ],
             }),
+        (0, G.jsx)(BrainGames, {}),
         v &&
           (0, G.jsx)(`div`, {
             className: `fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 overflow-y-auto animate-fadeIn`,
