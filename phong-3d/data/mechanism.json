@@ -123,5 +123,51 @@
     ],
     "foot": "Nếu bạn thấy khó tập trung, lo âu hoặc mệt kéo dài, hãy nói chuyện với thầy cô hoặc người lớn bạn tin, hoặc gọi tổng đài 111."
   },
-  "back": "Chào mừng bạn quay lại gian triển lãm! Chạm hiện vật có vòng sáng vàng để xem tiếp nhé."
+  "back": "Chào mừng bạn quay lại gian triển lãm! Chạm hiện vật có vòng sáng vàng để xem tiếp nhé.",
+  "trap": {
+    "_ghiChu": "Câu hỏi cuối phòng: chọn một cái bẫy, dẫn tới ĐÚNG MỘT mục trong data/phone-guide.json (trường topic). Hiện vật 'Tự phát tiếp và chuông' dẫn tới mục tu-phat (Giai đoạn C thêm vào phone-guide, mục chỉ hiện khi gọi đúng id). Chữ gợi ý thực hành thông thường, chưa có thử nghiệm riêng.",
+    "ask": [
+      "Bạn đã đi hết gian triển lãm rồi. Mình hỏi một câu thôi nhé: trong bốn hiện vật, cái nào hay giữ bạn lại nhất?",
+      "Ai cũng có thể bị giữ lại bởi một trong mấy thứ này, không có đáp án sai đâu."
+    ],
+    "options": [
+      {
+        "id": "scroll",
+        "label": "Cuộn không đáy",
+        "topic": "gioi-han",
+        "phut": "1 đến 2",
+        "say": "Cuộn mãi không có chỗ dừng thì một hẹn giờ cho ứng dụng sẽ làm chỗ dừng thay mình. Mình thử đặt giới hạn số phút mỗi ngày cho nhóm mạng xã hội nhé."
+      },
+      {
+        "id": "box",
+        "label": "Hộp bất ngờ",
+        "topic": "den-trang",
+        "phut": "1",
+        "say": "Màu sắc rực rỡ cũng góp phần làm mình muốn xem thêm. Mình thử chuyển màn hình sang đen trắng, nhìn sẽ bớt hấp dẫn hơn. Không hợp thì tắt đi được ngay."
+      },
+      {
+        "id": "tv",
+        "label": "Tự phát tiếp và chuông",
+        "topic": "tu-phat",
+        "phut": "1",
+        "say": "Video cứ tự chạy tiếp thì khó dừng đúng lúc. Mình thử tắt tự phát ở ứng dụng bạn hay xem nhất, chỉ một ứng dụng trước thôi cũng được."
+      },
+      {
+        "id": "mirror",
+        "label": "Gương gợi ý",
+        "topic": "youtube",
+        "phut": "1",
+        "say": "Gương cứ đưa thêm thẻ giống nhau thì khó thấy chỗ dừng. Nếu bạn hay xem YouTube Shorts, mình thử bật nhắc nghỉ và đặt giới hạn Shorts mỗi ngày nhé."
+      }
+    ],
+    "pickLabel": "Cái nào cũng được, bạn chạm để chọn.",
+    "oneMin": "Làm ngay bây giờ mất chừng {phut} phút. Mình hiện các bước bên cạnh, có cả iPhone và Android, bạn chọn máy của mình nhé.",
+    "doneBtn": "Mình làm xong rồi",
+    "laterBtn": "Để mình làm sau",
+    "skipBtn": "Để lần sau",
+    "skipSay": "Không sao, bạn cứ đi thong thả. Khi nào muốn thì chạm bàn giữa phòng để mình hỏi lại.",
+    "doneSay": "Hay quá! Một việc nhỏ như vậy là đủ cho hôm nay rồi.",
+    "laterSay": "Không sao, việc này lúc nào làm cũng được. Mình ghi lại một lời hẹn nhỏ nhé.",
+    "nguon": "Gợi ý thực hành thông thường (đặt giới hạn, tắt thông báo, màn hình đen trắng, nhắc nghỉ trong ứng dụng), chưa có thử nghiệm riêng của nhóm. Các bước lấy từ data/phone-guide.json. Cách ghép bẫy với cài đặt là gợi ý của nhóm, không phải kết luận khoa học."
+  }
 }

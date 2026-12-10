@@ -8,6 +8,7 @@ import { load, save } from '../storage.js';
 import { chime } from '../audio.js';
 import { phoneGuideView } from '../rooms/phoneguide.js';
 import { openLikert } from '../rooms/likert.js';
+import { createCalendarTalk } from './stones-calendar-flow.js';
 
 const KEY = 'challenge';
 const fmt = (s) => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -24,7 +25,8 @@ export function createStonesRoom(built, ctx) {
   let dwell = 0, armed = true, lastLeft = -1, token = 0;
   const prev = { x: 0, z: 0 };
 
-  const props = buildStonesProps({ built, ctx, api: { isDone, nextDay }, on: { stone: (n) => beginDay(n), prop: (id) => (id === 'board' ? boardTalk() : ctx.say(R.props[id], 10000)) }, T: R.ifThen, stageNames: d.stages.map((s) => s.name) });
+  const props = buildStonesProps({ built, ctx, api: { isDone, nextDay }, on: { stone: (n) => beginDay(n), prop: (id) => (id === 'board' ? boardTalk() : id === 'calendar' ? calendarTalk() : ctx.say(R.props[id], 10000)) }, T: R.ifThen, stageNames: d.stages.map((s) => s.name) });
+  const calendarTalk = createCalendarTalk({ ctx, days: d.days, C: R.calendar });
   props.setPlan(state.plans.lapse || '');
   const persist = () => save(KEY, state);
 
@@ -131,10 +133,13 @@ export function createStonesRoom(built, ctx) {
     const v = await new Promise((res) => dialogue.replies([...d.moods.map((m) => ({ label: `${m.emoji} ${m.label}`, onClick: () => res(m.v) })), { label: R.skip, cls: 'ghost', onClick: () => res(0) }]));
     if (!alive()) return;
     sess.mood = v || null;
+    const firstTime = !isDone(n);   // làm lại một ngày đã xong thì không thêm hạt (khoá 'challenge' đã đếm đúng một lần)
     state.days[n] = { done: true, mood: sess.mood, note: '', pick: sess.pick, at: new Date().toISOString() }; persist();   // chỉ lưu mức cảm nhận, trên máy
     props.sync(true, n); chime(); ctx.mascot.play('jump');
+    if (ctx.journey && firstTime) ctx.journey.addEvent('challenge-done', 'thu-thach');
     const all = !nextDay();
     if (!(await dialogue.say([d.afterMsg, R.grown, all && R.allDone].filter(Boolean), 700)) || !alive()) return;
+    if (ctx.journey) { await ctx.journey.offerPromise('thu-thach'); if (!alive()) return; }   // lời hẹn cho ngày mai (tối đa một lần mỗi ngày)
     dialogue.replies(all || n >= N
       ? [{ label: R.stay, cls: 'primary', onClick: () => dialogue.end() }]
       : [{ label: R.nextBtn, cls: 'primary', onClick: () => { dialogue.end(true); ctx.mascot.play('point'); ctx.say(R.nextHint, 7000); } }, { label: R.stay, cls: 'ghost', onClick: () => dialogue.end() }]);

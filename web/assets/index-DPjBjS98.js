@@ -14338,6 +14338,7 @@ var _e = (e) => e.replace(/([a-z0-9])([A-Z])/g, `$1-$2`).toLowerCase(),
       } catch {}
     }
     playClick() {
+      return; // D-RESET 2026-12-10: tắt tiếng "tích" khi bấm nút (người dùng yêu cầu)
       try {
         if ((this.initCtx(), !this.ctx)) return;
         let e = this.ctx.currentTime,
@@ -37906,7 +37907,7 @@ var Ed = class {
       }),
     );
   },
-  QuestFlow = ({ day: d, done, saved, onFinish, onClose, onSmart }) => {
+  QuestFlow = ({ day: d, done, saved, guest, onFinish, onClose, onSmart }) => {
     // P13 (2026-11-08): luồng liền trong một khung. Chỉ chạy cho ngày có cờ `flow` (mẫu: Ngày 1). Ngày có cờ `timer` thì có đồng hồ.
     const J = G.jsx,
       X = G.jsxs,
@@ -38101,8 +38102,10 @@ var Ed = class {
         X(`div`, {
           className: `bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-1.5 text-emerald-950`,
           children: [
-            J(`p`, { className: `font-extrabold text-sm`, children: `✅ Đã ghi nhận Ngày ${d.day}` }),
-            justDone
+            J(`p`, { className: `font-extrabold text-sm`, children: guest && justDone ? `✅ Bạn đã làm xong Ngày ${d.day}` : `✅ Đã ghi nhận Ngày ${d.day}` }),
+            guest && justDone
+              ? J(`p`, { className: `text-xs`, children: `Bạn đang dùng chế độ khách nên việc này chưa được lưu. Muốn lưu tiến trình 14 ngày thì đăng nhập (dữ liệu chỉ lưu trong máy này).` })
+              : justDone
               ? J(`p`, { className: `text-xs`, children: `Cảm ơn bạn. Ngày kế tiếp sẽ mở vào 00h00. Dữ liệu chỉ lưu ngay trong máy này.` })
               : J(`p`, { className: `text-xs`, children: `Nhiệm vụ này đã được ghi vào hồ sơ trong máy của bạn.` }),
             (justDone ? metric.trim() : sv.metricValue) && J(`p`, { className: `text-xs`, children: `Ghi nhận: ${justDone ? metric.trim() : sv.metricValue}` }),
@@ -38766,6 +38769,13 @@ var Jd = ({
                 ((r = zd(e.fileUrl)), (a = !0));
               } catch (e) {
                 console.warn(`Could not parse base64 PDF:`, e);
+              }
+            else if (/^books\/[^?#]+\.pdf$/i.test(e.fileUrl))
+              try {
+                let t = await fetch(e.fileUrl);
+                t.ok && ((r = await t.arrayBuffer()), (a = !0));
+              } catch (e) {
+                console.warn(`Could not fetch PDF file:`, e);
               }
             else if (e.fileUrl.startsWith(`data:text/`))
               try {
@@ -39884,8 +39894,9 @@ var Jd = ({
       [ar, or] = (0, _.useState)(!1),
       [sr, cr] = (0, _.useState)(null),
       lr = (e) => {
-        if ((W.playClick(), !o)) s();
-        else if (Kn.includes(e.day)) {
+        // Khách chưa đăng nhập vẫn xem và làm được việc hôm nay; chỉ khi bấm lưu mới hỏi đăng nhập (sửa 09/12)
+        W.playClick();
+        if (Kn.includes(e.day)) {
           Qn(e);
           let t = o.challengeVerifications?.[e.day];
           (t
@@ -42690,7 +42701,8 @@ var Jd = ({
                       day: Zn,
                       done: Kn.includes(Zn.day),
                       saved: o?.challengeVerifications?.[Zn.day],
-                      onFinish: (e) => (x ? x(Zn.day, e) : y(Zn.day)),
+                      guest: !o,
+                      onFinish: (e) => (o ? (x ? x(Zn.day, e) : y(Zn.day)) : null),
                       onClose: () => Qn(null),
                       onSmart: ur,
                     })

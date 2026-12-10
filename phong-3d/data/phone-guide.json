@@ -176,6 +176,43 @@
       ]
     },
     {
+      "id": "tu-phat",
+      "name": "Tắt tự phát video",
+      "icon": "hourglass",
+      "chiKhiChon": true,
+      "intro": "Video cứ tự chạy tiếp thì rất khó dừng. Tắt tự phát để mình tự quyết định xem tiếp hay thôi.",
+      "iphone": [
+        "Mở một video bất kỳ trong YouTube.",
+        "Ở phần trên khung video có công tắc Tự động phát (hình nút phát nhỏ). Bấm để tắt.",
+        "Nếu không thấy công tắc, bấm mục Bạn, rồi bánh răng (Cài đặt), tìm mục Tự động phát và tắt Tự động phát video tiếp theo.",
+        "Với Facebook: mở Menu, vào Cài đặt và quyền riêng tư, rồi Cài đặt.",
+        "Tìm mục Phương tiện (Media) hoặc Video, chọn Tự động phát (Autoplay), rồi chọn không tự động phát video.",
+        "Với TikTok và Instagram: nhóm chưa tìm thấy công tắc tắt tự phát chung. Cách chắc hơn là đặt Giới hạn hằng ngày (xem mục TikTok, Instagram)."
+      ],
+      "android": [
+        "Mở một video bất kỳ trong YouTube.",
+        "Ở phần trên khung video có công tắc Tự động phát (hình nút phát nhỏ). Bấm để tắt.",
+        "Nếu không thấy công tắc, bấm mục Bạn, rồi bánh răng (Cài đặt), tìm mục Tự động phát và tắt Tự động phát video tiếp theo.",
+        "Với Facebook: mở Menu, vào Cài đặt và quyền riêng tư, rồi Cài đặt.",
+        "Tìm mục Phương tiện (Media) hoặc Video, chọn Tự động phát (Autoplay), rồi chọn không tự động phát video.",
+        "Với TikTok và Instagram: nhóm chưa tìm thấy công tắc tắt tự phát chung. Cách chắc hơn là đặt Giới hạn hằng ngày (xem mục TikTok, Instagram)."
+      ],
+      "iphoneNote": "Tên menu có thể khác tùy phiên bản ứng dụng. Nếu không thấy, thử gõ \"tự động phát\" vào ô tìm kiếm trong Cài đặt của ứng dụng.",
+      "androidNote": "Tên menu có thể khác tùy phiên bản ứng dụng. Nếu không thấy, thử gõ \"tự động phát\" vào ô tìm kiếm trong Cài đặt của ứng dụng.",
+      "sources": [
+        {
+          "label": "YouTube: Tự động phát video",
+          "url": "https://support.google.com/youtube/answer/6327615?hl=vi",
+          "p": "iphone"
+        },
+        {
+          "label": "YouTube: Tự động phát video",
+          "url": "https://support.google.com/youtube/answer/6327615?hl=vi",
+          "p": "android"
+        }
+      ]
+    },
+    {
       "id": "instagram",
       "name": "Nhắc nhở trong Instagram",
       "icon": "hourglass",

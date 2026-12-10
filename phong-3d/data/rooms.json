@@ -1,7 +1,7 @@
 {
   "welcome": {
     "title": "Phòng tâm lý ảo D-RESET",
-    "text": "Đây là bản demo thử nghiệm của nhóm. Reset là người bạn hỗ trợ và dẫn đường, không phải bác sĩ, và không chẩn đoán. Mọi thứ bạn làm chỉ lưu trên máy của bạn.",
+    "text": "Reset là người bạn hỗ trợ và dẫn đường, không phải bác sĩ, và không chẩn đoán. Mọi thứ bạn làm chỉ lưu trên máy của bạn.",
     "button": "Vào sảnh"
   },
   "lobby": {
@@ -30,9 +30,9 @@
       "color": "#f59e0b",
       "shape": "dice",
       "demo": false,
-      "object": "Chơi ở bàn tình huống và giá đèn chú ý",
-      "enter": "Phòng luyện chú ý. Bên trái là bàn tình huống, bên phải là giá đèn lồng. Chạm chuông đồng ở mỗi góc để bắt đầu nhé.",
-      "hint": "Chạm chuông đồng ở bàn tình huống hoặc ở giá đèn để bắt đầu một trò ngắn nhé."
+      "object": "Chơi ở bàn tình huống, giá đèn chú ý và bức tranh Nhìn lâu",
+      "enter": "Phòng luyện chú ý có ba góc. Bên trái là bàn tình huống, phía sau là giá đèn lồng, bên phải là bức tranh Nhìn lâu. Chạm chuông đồng hoặc chạm tranh để bắt đầu nhé.",
+      "hint": "Chạm chuông đồng ở bàn tình huống hoặc giá đèn, hoặc chạm bức tranh bên phải, để bắt đầu một trò ngắn nhé."
     },
     {
       "id": "hieu-co-che",

@@ -7,7 +7,7 @@ import { mat, proxy, glow, go } from './parts.js';
 import { vatLieu, bongMem } from '../real/vatlieu.js';
 import { tanLa } from '../scene.js';
 import { mergeGeometries } from '../../vendor/BufferGeometryUtils.js';
-import { buildHourglass, buildCharger, buildDinner, buildIfThenBoard } from './stones-things.js';
+import { buildHourglass, buildCharger, buildDinner, buildIfThenBoard, buildCalendarStand } from './stones-things.js';
 
 export const N = 14;
 const STAGE_OF = (n) => (n <= 4 ? 0 : n <= 9 ? 1 : 2);
@@ -100,6 +100,7 @@ export function buildStonesProps({ built, ctx, api, on, T, stageNames }) {
   putThing(buildCharger(), near(2, 2.4), 'charger', 0.7);
   putThing(buildDinner(), near(3, 2.7), 'table', 0.95);
   const board = putThing(buildIfThenBoard(T), near(12, 2.5), 'board', 0.8);
+  putThing(buildCalendarStand(T.calendarTitle || undefined), near(9, 2.4), 'calendar', 0.8);
 
   /* đồng hồ cát: hiện cạnh viên đá của ngày đang làm */
   const hg = buildHourglass(); hg.group.visible = false; group.add(hg.group);

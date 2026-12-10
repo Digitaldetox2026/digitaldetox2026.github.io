@@ -223,8 +223,8 @@
         {
           "talk": true,
           "icon": "💬",
-          "title": "Đo lại sau khoảng 4 tuần",
-          "text": "Làm lại bộ câu hỏi này để xem thói quen của bạn có thay đổi không."
+          "title": "Làm lại sau khoảng 2 tuần",
+          "text": "Làm lại bộ câu hỏi này để so với chính bạn của hôm nay."
         }
       ]
     },
@@ -383,5 +383,79 @@
     }
   },
   "axesNote": "Nhóm D: càng đồng ý càng tốt (không đảo điểm).",
-  "_ghiChuD": "Nhóm D chỉ có ý nghĩa với người thỉnh thoảng thấy mệt sau khi lướt (C10 từ 3 trở lên); nếu không, bỏ qua nhận xét nhóm D."
+  "_ghiChuD": "Nhóm D chỉ có ý nghĩa với người thỉnh thoảng thấy mệt sau khi lướt (C10 từ 3 trở lên); nếu không, bỏ qua nhận xét nhóm D.",
+  "_ghiChuJourney": "Lộ trình riêng (B1): gợi ý phòng dựa trên câu trả lời của chính bạn, chỉ là gợi ý. weights: cao = 2 điểm, vua = 1 điểm cho các phòng của trục đó (thứ tự trong mảng dùng để phân thắng bại). Không chẩn đoán, không nói mức nặng/nhẹ. Nguồn: S12 (kế hoạch Nếu... thì...) cho việc chọn việc nhỏ; S16 (tự chọn, thấy mình tiến bộ) cho cách so với chính mình.",
+  "journey": {
+    "maxRooms": 3,
+    "weights": { "cao": 2, "vua": 1 },
+    "axisRooms": {
+      "A": ["hieu-co-che", "thoi-quen"],
+      "B": ["chanh-niem", "ngoai-man-hinh"],
+      "C": ["thoi-quen", "tro-choi"],
+      "D": ["ngoai-man-hinh"],
+      "N": ["hieu-co-che", "tro-choi"]
+    },
+    "why": {
+      "hieu-co-che": {
+        "A": "Bạn kể là có lúc khó dừng khi đang lướt. Ở đó mình cho bạn xem vì sao video ngắn dễ cuốn.",
+        "N": "Bạn chọn là đôi lúc chưa kịp nhận ra mình đang lướt. Ở đó có mấy hiện vật giúp bạn nhìn thấy cách video ngắn giữ chân mình.",
+        "default": "Ở đó mình cho bạn xem vì sao video ngắn dễ cuốn."
+      },
+      "chanh-niem": {
+        "B": "Bạn kể là hay lướt khi có cảm xúc như chán, mệt. Ở đó mình tập thở chậm một chút cùng nhau.",
+        "default": "Ở đó mình tập nghỉ ngắn bằng hơi thở."
+      },
+      "thoi-quen": {
+        "A": "Bạn kể là có lúc khó dừng. Ở đó bạn tự đặt một việc nhỏ theo kiểu \"Nếu... thì...\".",
+        "C": "Bạn kể là việc lướt có chạm tới giấc ngủ hoặc việc học. Ở đó bạn đặt một thói quen nhỏ để bớt chạm tới.",
+        "default": "Ở đó bạn đặt một thói quen nhỏ cho riêng mình."
+      },
+      "tro-choi": {
+        "C": "Bạn kể là việc lướt có chạm tới sự tập trung. Ở đó có trò nhẹ để xem hôm nay chú ý của mình thế nào.",
+        "N": "Ở đó có trò nhẹ để xem hôm nay chú ý của mình thế nào.",
+        "default": "Ở đó có trò nhẹ để xem hôm nay chú ý của mình thế nào."
+      },
+      "ngoai-man-hinh": {
+        "B": "Bạn kể là hay lướt khi có cảm xúc. Ở đó bạn chọn một việc ngoài màn hình để nạp lại năng lượng.",
+        "D": "Bạn kể là ít khi đổi sang việc khác lúc thấy mệt vì lướt. Ở đó bạn chọn thử một việc.",
+        "default": "Ở đó bạn chọn một việc ngoài màn hình để nạp lại năng lượng."
+      },
+      "thu-thach": {
+        "default": "Ở đó bạn thử từng việc nhỏ trong 14 ngày, theo nhịp của bạn."
+      }
+    },
+    "route": {
+      "lead": "Dựa vào câu trả lời của chính bạn, mình gợi ý bạn ghé {rooms} trước.",
+      "tail": "Đây chỉ là gợi ý thôi. Bạn thích ghé phòng nào trước cũng được.",
+      "joiner": " rồi ",
+      "extraLead": "Mình cũng gợi ý thêm:"
+    },
+    "compare": {
+      "lead": "Mình đặt lần làm trước và lần này của chính bạn cạnh nhau, ở bục cây gần bàn. Chỉ so với bạn thôi, không so với ai khác.",
+      "howTo": "Cây cao hơn nghĩa là lần đó bạn chấm mục này cao hơn. Cao hay thấp chỉ là cách bạn thấy lúc đó, không phải điểm giỏi hay dở.",
+      "short": "Hai lần cách nhau chưa lâu nên mình chỉ xem cho vui, chưa nói được nhiều.",
+      "gap": "Lần trước bạn làm cách đây {days} ngày.",
+      "prevName": "Lần trước",
+      "curName": "Hôm nay",
+      "same": 0.3,
+      "axes": {
+        "A": { "label": "Việc dừng lại", "up": "Việc dừng lại khi đang lướt: lần này bạn chấm cao hơn, nghĩa là bạn thấy dừng khó hơn lần trước.", "down": "Việc dừng lại khi đang lướt: lần này bạn chấm thấp hơn, nghĩa là bạn thấy dừng dễ hơn lần trước.", "same": "Việc dừng lại khi đang lướt: gần giống lần trước." },
+        "B": { "label": "Lướt khi có cảm xúc", "up": "Lướt khi có cảm xúc (chán, mệt, buồn): lần này bạn chấm cao hơn lần trước.", "down": "Lướt khi có cảm xúc (chán, mệt, buồn): lần này bạn chấm thấp hơn lần trước.", "same": "Lướt khi có cảm xúc (chán, mệt, buồn): gần giống lần trước." },
+        "C": { "label": "Giấc ngủ, học", "up": "Ảnh hưởng tới giấc ngủ, việc học và sự tập trung: lần này bạn chấm cao hơn lần trước.", "down": "Ảnh hưởng tới giấc ngủ, việc học và sự tập trung: lần này bạn chấm thấp hơn lần trước.", "same": "Ảnh hưởng tới giấc ngủ, việc học và sự tập trung: gần giống lần trước." },
+        "D": { "up": "Đổi sang việc khác khi thấy mệt vì lướt: lần này bạn chấm cao hơn, tức là bạn đổi việc nhiều hơn lần trước.", "down": "Đổi sang việc khác khi thấy mệt vì lướt: lần này bạn chấm thấp hơn lần trước.", "same": "Đổi sang việc khác khi thấy mệt vì lướt: gần giống lần trước." }
+      },
+      "overall": {
+        "down": "Nhìn chung lần này việc lướt có vẻ chi phối bạn ít hơn lần trước. Mình không biết chắc vì sao, nhưng thấy vậy mình vui cho bạn. Bạn đáng được ghi nhận!",
+        "same": "Nhìn chung lần này gần giống lần trước. Giữ được nhịp của mình cũng là một cách tiến bộ, nhất là khi tuần của bạn bận.",
+        "up": "Nhìn chung lần này bạn thấy việc lướt chi phối nhiều hơn lần trước. Điều đó không có nghĩa là bạn làm sai gì: mỗi tuần mỗi khác, có tuần thi cử, có tuần mệt hay buồn. Mình vẫn ở đây cùng bạn, mình thử một việc nhỏ thôi nhé."
+      }
+    },
+    "retest": {
+      "days": 14,
+      "button": "Hẹn làm lại sau 14 ngày",
+      "set": "Mình ghi rồi: khoảng ngày {date} mình rủ bạn làm lại, để đặt cạnh hôm nay của bạn. Chỉ lưu trên máy này.",
+      "due": "Đã tới hẹn làm lại bộ câu hỏi rồi đó. Bạn ngồi ghế để mình hỏi lại, rồi mình đặt hai lần cạnh nhau nhé.",
+      "pending": "Bạn đã hẹn làm lại vào khoảng ngày {date}. Làm sớm hơn cũng được."
+    }
+  }
 }

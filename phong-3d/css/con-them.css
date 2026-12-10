@@ -1,0 +1,52 @@
+/* Trang Cơn thèm: phẳng, nhẹ, đỏ pastel là màu nhấn. Không tải gì từ mạng. */
+:root{--acc:#B85C5C;--acc-d:#9A4646;--acc-l:#F3DEDC;--bg:#FAF6F2;--ink:#2B2523;--mute:#6B605C;--line:#E4D9D3;--sea:#D9E6EC;--sea-d:#6F97AB}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Be Vietnam Pro",sans-serif;-webkit-tap-highlight-color:transparent}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+[hidden]{display:none!important}
+.top{max-width:560px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 16px 0}
+.topl{display:flex;flex-direction:column;gap:0}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--acc-d);font-weight:600;font-size:16px;text-decoration:none}
+.step{font-size:14px;color:var(--mute)}
+main{flex:1;width:100%;max-width:560px;margin:0 auto;padding:4px 18px 170px}
+h1,h2{line-height:1.3;margin:6px 0 8px}
+h2{font-size:26px}
+.lead{font-size:19px;line-height:1.55;margin:8px 0 14px}
+.sub{font-size:17px;line-height:1.5;color:var(--mute);margin:4px 0 16px}
+.line{font-size:18px;line-height:1.55;margin:10px 0}
+.opts{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.btn{display:block;width:100%;min-height:56px;padding:14px 18px;border-radius:16px;border:2px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;font-weight:600;font-size:18px;line-height:1.35;text-align:left;cursor:pointer}
+.btn:active{background:var(--acc-l)}
+.btn.sel{border-color:var(--acc);background:var(--acc-l)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff;text-align:center}
+.btn.main:active{background:var(--acc-d)}
+.btn.quiet{background:transparent;border-color:transparent;color:var(--mute);text-align:center;font-weight:500;font-size:16px}
+.btn.center{text-align:center}
+.care{background:#fff;border-left:5px solid var(--acc);border-radius:10px;padding:12px 14px;font-size:16px;line-height:1.5;margin:14px 0}
+.foot{font-size:14px;color:var(--mute);line-height:1.5;margin-top:22px}
+/* thanh nút dưới cùng (một tay bấm) */
+.dock{position:fixed;left:0;right:0;bottom:0;padding:10px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(250,246,242,0));display:flex;flex-direction:column;gap:4px;max-width:560px;margin:0 auto;z-index:3}
+/* thở */
+.breath{display:flex;flex-direction:column;align-items:center;margin:20px 0 6px}
+.orb{width:210px;height:210px;display:flex;align-items:center;justify-content:center}
+.orb i{display:block;width:100%;height:100%;border-radius:50%;background:var(--acc-l);border:3px solid var(--acc);transform:scale(.45);will-change:transform}
+.orb-text{font-size:26px;font-weight:700;color:var(--acc-d);margin-top:6px;min-height:36px}
+/* sóng */
+.wave{display:block;width:100%;height:150px;background:var(--sea);border-radius:16px;margin:12px 0}
+/* hẹn giờ */
+.count{font-size:54px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;color:var(--acc-d);margin:10px 0}
+/* hướng dẫn ghim */
+details{background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 14px;margin:14px 0}
+summary{min-height:48px;display:flex;align-items:center;font-weight:600;font-size:17px;cursor:pointer}
+details h3{margin:10px 0 4px;font-size:17px}
+details ol{margin:4px 0 10px;padding-left:22px;line-height:1.6;font-size:16px}
+/* Reset nhỏ (nằm trong thanh trên, không đè chữ) */
+.reset{position:relative;width:84px;height:84px;flex:none;pointer-events:none}
+.reset canvas,.reset svg{position:absolute;inset:0;width:100%;height:100%}
+.reset canvas{display:none}
+.reset.ready canvas{display:block}
+.reset.ready svg{display:none}
+.fade{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+@media (min-width:700px){.reset{width:120px;height:120px}.dock{position:static;background:none;padding:0 18px 30px}main{padding-bottom:30px}}

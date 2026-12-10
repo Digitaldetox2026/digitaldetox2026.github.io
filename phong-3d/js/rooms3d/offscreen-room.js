@@ -1,18 +1,18 @@
 // Phòng "Ngoài màn hình" trong không gian: hiên gỗ mở ra khu vườn nắng nhẹ. Chạm một món đồ (ghế mây + sách, xe đạp, bóng + giày, giá vẽ,
 // thảm picnic, chậu cây) -> món đồ cử động nhẹ, Reset đi tới và gợi ý MỘT việc làm thật ngoài đời. Sau 3 gợi ý Reset hỏi "hôm nay thử việc nào",
 // rồi tạm biệt ở cổng vườn: ánh sáng ấm dần, chim nhỏ dần. KHÔNG tự đóng trang, KHÔNG tự chuyển phòng. Chữ ở data/offscreen.json.
-// Lưu lựa chọn trên máy (storage.js, khoá "offscreen.choices"). Ý tưởng: thiên nhiên thật tốt hơn thiên nhiên ảo (docs/KE_HOACH_TRAI_NGHIEM_CHUA_LANH.md, S3, S4, S7).
+// Chọn việc -> "Mình đi đây" (màn tối, offscreen-away.js) -> "Mình về rồi" -> "Thế nào?" -> ghi offline-done. Lưu trên máy (storage.js, khoá "offscreen.choices", "offscreen.out"). Ý tưởng: thiên nhiên thật tốt hơn thiên nhiên ảo (docs/KE_HOACH_TRAI_NGHIEM_CHUA_LANH.md, S3, S4, S7).
 import * as THREE from 'three';
 import { dialogue } from '../dialogue.js';
 import { el } from '../ui.js';
-import { load, save } from '../storage.js';
 import * as audio from '../audio.js';
 import { loadLeafKit, buildGarden } from './offscreen-garden.js';
 import { buildProps } from './offscreen-props.js';
 import { SPOT, uTime } from './offscreen-kit.js';
 import { label } from './parts.js';
+import { getOut, setOut, clearOut, recordBack, createVeil, shareInvite } from './offscreen-away.js';
 
-const HALF = 8, KEY = 'offscreen.choices';
+const HALF = 8;
 const wait = (ms) => new Promise((r) => setTimeout(r, location.search.includes('fast') ? 0 : ms));
 const DAY = { hemi: 1.25, sky: 0xfff3de, ground: 0xa9b88f, sun: 1.0, sunColor: 0xffe5b8 };
 const DUSK = { hemi: 0.8, sky: 0xffb878, ground: 0x8a6444, sun: 0.75, sunColor: 0xff9248 };
@@ -37,7 +37,7 @@ export function createOffscreenRoom(built, ctx) {
   }
 
   /* trạng thái */
-  let introT = 0, D = null, ready = false, garden = null, props = [], labels = [];
+  let veil = null, away = false, needBack = false, introT = 0, D = null, ready = false, garden = null, props = [], labels = [];
   let phase = 'day', cur = null, stand = null, token = 0, sayT = 0, askIn = -1, askedAt = 0, warm = 0, warmTarget = 0, nextChirp = 4, lastWarm = -1;
   const seen = new Map(), cycle = {}, lightNow = { ...DAY };
   const cA = new THREE.Color(), cB = new THREE.Color();
@@ -102,19 +102,60 @@ export function createOffscreenRoom(built, ctx) {
       { label: D.ask.later, cls: 'ghost', onClick: () => { dialogue.end(); res(null); } },
     ]));
     if (!alive() || !it) return;
-    const list = load(KEY, []); list.push({ id: it.id, at: new Date().toISOString().slice(0, 10) }); save(KEY, list.slice(-30));
     if (!(await dialogue.say(it.chon, 450)) || !alive()) return;
-    await new Promise((res) => dialogue.replies([{ label: D.ask.next, cls: 'primary', onClick: () => res() }]));
+    if (ctx.journey) await ctx.journey.offerPromise('ngoai-man-hinh');   // lời hẹn 'Nếu... thì...' (không ép, có 'Để lần sau')
     if (!alive()) return;
+    if (!(await dialogue.say([it.an_toan ? el('p', {}, it.an_toan) : null, el('p', it.an_toan ? { class: 'small' } : {}, D.choose.intro)], 400)) || !alive()) return;
+    let go = null, invited = false;
+    while (go === null) {
+      go = await new Promise((res) => dialogue.replies([
+        { label: D.choose.go, cls: 'primary', onClick: () => res(true) },
+        !invited && { label: D.choose.invite, onClick: () => res('invite') },
+        { label: D.choose.stay, cls: 'ghost', onClick: () => res(false) },
+      ]));
+      if (!alive()) return;
+      if (go === 'invite') {
+        dialogue.replies([]); invited = true;
+        const r = await shareInvite(it.invite);
+        if (!(await dialogue.say([D.invite[r], r === 'fail' ? el('p', { class: 'small' }, it.invite) : null], 300)) || !alive()) return;
+        go = null;
+      }
+    }
+    if (!go) { dialogue.end(); return; }
+    setOut({ id: it.id, name: it.name, startedAt: Date.now() });   // nhớ 'đang ra ngoài': tải lại trang vẫn hỏi 'Thế nào?'
     dialogue.replies([]);
     phase = 'bye'; warmTarget = 1; cur = null; ctx.mascot.play('walk');   // Reset đi ra cổng vườn, ánh sáng ấm dần
     await wait(3200); if (!alive()) return;
     ctx.mascot.play('wave');
     if (!(await dialogue.say([D.bye.line, el('p', { class: 'small' }, D.bye.care)], 600)) || !alive()) return;
     dialogue.replies([
-      { label: D.bye.goodbye, cls: 'primary', onClick: () => { dialogue.end(); ctx.mascot.play('wave'); ctx.say(D.bye.after, 7000); } },
-      { label: D.bye.stay, cls: 'ghost', onClick: () => { phase = 'day'; warmTarget = 0; dialogue.end(); } },
+      { label: D.bye.goodbye, cls: 'primary', onClick: () => { dialogue.end(); goAway(); } },
+      { label: D.bye.stay, cls: 'ghost', onClick: () => { clearOut(); phase = 'day'; warmTarget = 0; dialogue.end(); } },
     ]);
+  }
+
+  /* màn tối dần trong lúc Reset vẫy tay; nút 'Mình về rồi' */
+  function goAway() {
+    ctx.mascot.play('wave'); away = true;
+    if (!veil) veil = createVeil(D.veil, () => { away = false; welcomeBack(); });
+    const o = getOut(); veil.show(o ? o.startedAt : Date.now());
+  }
+
+  /* về rồi: Reset hỏi 'Thế nào?', ghi offline-done (thung lũng thêm hạt). Gọi cả khi tải lại trang mà còn 'đang ra ngoài'. */
+  async function welcomeBack() {
+    const o = getOut(); if (!o || dialogue.active) return;
+    const tk = ++token, alive = () => tk === token;
+    dialogue.start(() => { token++; });
+    phase = 'day'; warmTarget = 0; cur = null; ctx.mascot.play('wave');
+    const name = (itemOf(o.id) || {}).name || o.name || '';
+    if (!(await dialogue.say(D.back.ask.replace('{name}', name), 700)) || !alive()) return;
+    const f = await new Promise((res) => dialogue.replies(D.back.feel.map((x) => ({ label: x.label, onClick: () => res(x) }))));
+    if (!alive()) return;
+    recordBack(o, D.back.feel.indexOf(f));
+    if (ctx.journey) ctx.journey.addEvent('offline-done', 'ngoai-man-hinh');
+    ctx.mascot.play('nod');
+    if (!(await dialogue.say([f.say, el('p', { class: 'small' }, D.back.done)], 500)) || !alive()) return;
+    dialogue.replies([{ label: D.ask.next, cls: 'primary', onClick: () => { dialogue.end(); ctx.mascot.play('wave'); } }]);
   }
 
   /* tiếng chim hót nhỏ (tạo trong máy; nhỏ dần khi trời chiều). Chưa nghe thử được ở máy tự kiểm. */
@@ -130,11 +171,11 @@ export function createOffscreenRoom(built, ctx) {
   }
 
   function reset() {
-    token++; clearTimeout(sayT); clearTimeout(introT); askIn = -1; askedAt = 0; phase = 'day'; cur = null; stand = null; seen.clear(); warm = warmTarget = 0; lastWarm = -1;
+    token++; clearTimeout(sayT); clearTimeout(introT); if (veil) veil.hide(); away = false; needBack = false; askIn = -1; askedAt = 0; phase = 'day'; cur = null; stand = null; seen.clear(); warm = warmTarget = 0; lastWarm = -1;
   }
 
   return {
-    busy: () => dialogue.active,
+    busy: () => dialogue.active || away,
     lighting: lightNow,   // main.js đọc mỗi khung hình; đổi từ nắng ban ngày sang chiều ấm khi tạm biệt
     setLite(l) { if (garden) garden.setLite(l); },
     /** Reset: cạnh món đồ vừa chạm; tạm biệt thì đứng ở cổng vườn; còn lại đứng gần lối đi giữa vườn. */
@@ -145,6 +186,7 @@ export function createOffscreenRoom(built, ctx) {
     },
     enter() {
       reset();
+      needBack = !!getOut();   // còn 'đang ra ngoài' từ lần trước: hỏi 'Thế nào?' ngay khi vườn dựng xong
       // rooms.json còn câu cũ của bản demo thì thay bằng lời chào của vườn (khi orchestrator đã đổi rooms.json thì không cần)
       if (room && room.demo) introT = setTimeout(() => { if (D) ctx.say(D.intro, 9000); }, 700);
     },
@@ -154,6 +196,8 @@ export function createOffscreenRoom(built, ctx) {
       uTime.value = t;
       root.visible = isActive;
       if (!ready || !isActive) return;
+      if (veil) veil.tick();
+      if (needBack && ready && !dialogue.active && !away) { needBack = false; welcomeBack(); }
       props.forEach((p) => p.update(t, dt));
       for (const lb of labels) lb.rotation.y = Math.atan2(P.x - (c.x + lb.position.x), P.z - (c.z + lb.position.z));
       warm += (warmTarget - warm) * (1 - Math.exp(-dt * 0.6));

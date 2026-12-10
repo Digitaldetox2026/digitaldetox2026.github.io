@@ -1545,3 +1545,12 @@ nav.sticky div.lg\:hidden > button { font-variant-numeric: lining-nums; }
   .dr-bg-grid, .dr-bn-list { grid-template-columns: 1fr; }
   .dr-bn-cover { width: 84px; height: 124px; }
 }
+
+/* Cửa sổ nổi trong Cẩm nang (vd "Nhiệm vụ ngày 1"): luật làm phẳng khung trắng ở trên làm nền thẻ trong suốt,
+   chữ chìm vào lớp phủ tối. Trả lại nền đặc cho thẻ trong lớp phủ (sửa 09/12). */
+#solutions div.fixed.inset-0 > div.bg-white {
+  background: var(--dr-bg) !important;
+  border: 1px solid var(--dr-line) !important;
+  border-radius: 12px !important;
+  padding: 1.5rem !important;
+}

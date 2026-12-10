@@ -36,6 +36,14 @@
     "redo": "Chọn lại",
     "later": "Để sau",
     "close": "Cảm ơn Reset",
+    "promiseThen": "mình {action} {minutes} phút",
+    "urgeAsk": "Còn một lúc khó hơn: khi bạn thấy chán và muốn lướt. Bạn muốn thay bằng gì?",
+    "urgeOptions": [
+      { "id": "con-them", "label": "Bấm nút Cơn thèm", "line": "Nếu thấy chán và muốn lướt, thì mình bấm nút Cơn thèm ở thanh trên.", "say": "Nút 🌊 Cơn thèm nằm ở thanh trên cùng của màn hình. Bấm vào là mình ở bên bạn khoảng 90 giây, bạn không phải chịu một mình. Mình dán thêm lên bảng nhé.", "nguon": "S15" },
+      { "id": "viec", "label": "Làm việc nhỏ đã chọn", "line": "Nếu thấy chán và muốn lướt, thì mình {action} {minutes} phút trước.", "say": "Được rồi, làm việc nhỏ trước, xong vẫn muốn lướt thì lúc đó tính tiếp. Mình dán thêm lên bảng nhé." },
+      { "id": "nuoc", "label": "Uống nước, đứng dậy đi vài bước", "line": "Nếu thấy chán và muốn lướt, thì mình uống nước và đứng dậy đi vài bước.", "say": "Một cốc nước và vài bước chân cũng đủ để đổi nhịp. Mình dán thêm lên bảng nhé." },
+      { "id": "khong", "label": "Để lúc khác", "cls": "ghost" }
+    ],
     "saved": "Mình dán lên bảng rồi nhé. Nếu hôm nào chưa làm được cũng không sao, ngày mai thử lại. Nếu bạn thấy mệt hay buồn kéo dài, hãy nói với thầy cô hoặc người lớn bạn tin; cần thì gọi 111.",
     "boardTitle": "Nếu... thì...",
     "boardEmpty": "Chạm để nối một việc nhỏ với giờ bạn đã quen",
@@ -45,6 +53,7 @@
 
   "jar": {
     "label": "Hũ bi",
+    "next": "Tiếp ▸",
     "drop": [
       "Một viên bi vào hũ rồi. Mình thấy bạn đã bắt đầu.",
       "Cạch. Thêm một viên nữa, cảm ơn bạn đã làm việc nhỏ đó.",

@@ -13,6 +13,7 @@ export async function renderAfter(ctx, panel, { onAgain }) {
   const tk = ++token;
   const next = () => new Promise((res) => dialogue.replies([{ label: 'Tiếp ▸', cls: 'primary', onClick: () => res(tk === token) }]));
   ctx.mascot.play('nod');
+  if (ctx.journey) ctx.journey.addEvent('mindful-done', 'chanh-niem');   // thung lũng thêm một hạt (không đếm đôi với mindful.count)
 
   if (!(await dialogue.say(['Hết giờ rồi. Cảm ơn bạn đã dành thời gian cho mình.', a.ask], 600)) || tk !== token) return;
   const v = await new Promise((res) => dialogue.replies([
@@ -28,6 +29,8 @@ export async function renderAfter(ctx, panel, { onAgain }) {
     if (!(await dialogue.say(el('p', { class: k === 'low' ? 'safe' : '' }, a.replies[k]), 700)) || tk !== token) return;
     if (!(await next())) return;
   }
+  if (ctx.journey) await ctx.journey.offerPromise('chanh-niem');   // lời hẹn "Nếu... thì..." ngay trong hội thoại này; "Để lần sau" thì đi tiếp
+  if (tk !== token) return;
 
   const half = Math.ceil(a.what.length / 2);
   if (!(await dialogue.say([el('b', {}, a.whatTitle), el('ul', { class: 'bullets' }, a.what.slice(0, half).map((t) => el('li', {}, t)))], 700)) || tk !== token) return;

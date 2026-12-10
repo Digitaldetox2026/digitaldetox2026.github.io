@@ -1,0 +1,115 @@
+{
+  "_ghiChu": "Chữ của vòng 'hiểu mình, chọn việc nhỏ, làm ngoài đời, quay lại'. Lời hẹn dạng 'Nếu... thì...' (nguon S12: kế hoạch 'nếu... thì...' đã được ghi nhận là hữu ích cho việc thực hiện ý định, mức nhỏ, không hứa chắc). Không có số liệu, không chẩn đoán.",
+  "promise": {
+    "later": "Để lần sau",
+    "made": "Mình ghi lại rồi nhé: {text}",
+    "madeEnd": "Giờ mình đặt máy xuống thử nhé. Mai gặp lại, mình hỏi bạn thử thế nào.",
+    "ok": "Mình đi thử",
+    "next": "Tiếp ▸",
+    "laterSay": "Không sao, lúc nào thấy muốn thì mình hẹn sau nhé.",
+    "nguon": "S12"
+  },
+  "promises": {
+    "nhan-thuc": {
+      "ask": "Hiểu mình một chút rồi, giờ mình chọn một việc nhỏ làm ngoài đời nhé. Bạn thấy cái nào hợp?",
+      "options": [
+        { "id": "nt1", "ifText": "mình thấy tay tự mở một ứng dụng", "thenText": "mình dừng lại và hít một hơi thật chậm trước khi bấm tiếp" },
+        { "id": "nt2", "ifText": "mình ngồi lướt mà quên giờ", "thenText": "mình nhìn đồng hồ và hỏi: mình đang lướt được bao lâu rồi?" },
+        { "id": "nt3", "ifText": "mình thấy mệt hoặc chán", "thenText": "mình nhắn một người bạn thân hoặc nói với người lớn mình tin" }
+      ]
+    },
+    "tro-choi": {
+      "ask": "Chơi xong rồi, mình hẹn một việc nhỏ để luyện chú ý ngoài đời nhé?",
+      "options": [
+        { "id": "tc1", "ifText": "mình làm bài hoặc đọc sách", "thenText": "mình úp điện thoại xuống bàn, xa tầm tay, trong 15 phút" },
+        { "id": "tc2", "ifText": "mình đang đi đường", "thenText": "mình nhìn quanh và để ý ba thứ mà hôm qua mình chưa để ý" },
+        { "id": "tc3", "ifText": "mình ngồi ăn cơm", "thenText": "mình để điện thoại ở phòng khác cho tới khi ăn xong" }
+      ]
+    },
+    "hieu-co-che": {
+      "ask": "Bạn đã thấy cái bẫy chạy thế nào rồi. Mình hẹn một việc nhỏ để gỡ bớt nhé?",
+      "options": [
+        { "id": "hc1", "ifText": "video tự chạy sang video kế", "thenText": "mình tắt tự phát video trong cài đặt (mất chừng 1 phút)" },
+        { "id": "hc2", "ifText": "thông báo kêu lên", "thenText": "mình vuốt bỏ nó và chưa mở ngay, đợi xong việc đang làm" },
+        { "id": "hc3", "ifText": "mình chuẩn bị đi ngủ", "thenText": "mình để điện thoại sạc ở xa giường" }
+      ]
+    },
+    "chanh-niem": {
+      "ask": "Mình vừa thở cùng nhau xong. Bạn chọn một việc nhỏ để thử trong ngày nhé?",
+      "options": [
+        { "id": "cn1", "ifText": "mình thấy bực hoặc rối", "thenText": "mình thở chậm ba hơi trước khi nói hoặc nhắn tin" },
+        { "id": "cn2", "ifText": "mình vừa đánh răng xong buổi tối", "thenText": "mình ngồi yên một phút, chưa cầm điện thoại" },
+        { "id": "cn3", "ifText": "mình đang chờ một việc (xe buýt, cơm chín...)", "thenText": "mình nhìn quanh và thở chậm thay vì mở điện thoại" }
+      ]
+    },
+    "thoi-quen": {
+      "ask": "Mình gắn một việc nhỏ vào một lúc cụ thể trong ngày nhé? Bạn thấy lúc nào hợp?",
+      "options": [
+        { "id": "tq1", "ifText": "mình về đến nhà", "thenText": "mình để điện thoại vào một chỗ cố định rồi mới làm việc nhỏ đã chọn" },
+        { "id": "tq2", "ifText": "mình thấy chán và muốn lướt", "thenText": "mình mở nút Cơn thèm hoặc làm việc nhỏ đã chọn trước" },
+        { "id": "tq3", "ifText": "mình ngồi vào bàn học", "thenText": "mình làm việc nhỏ đã chọn đúng số phút bạn đã đặt, rồi mới mở máy" }
+      ]
+    },
+    "thu-thach": {
+      "ask": "Xong việc của hôm nay rồi. Mình hẹn thêm một việc nhỏ cho ngày mai nhé?",
+      "options": [
+        { "id": "tt1", "ifText": "mình thức dậy sáng mai", "thenText": "mình chưa mở điện thoại trong 10 phút đầu" },
+        { "id": "tt2", "ifText": "mình thấy nhớ thử thách", "thenText": "mình quay lại đây và làm việc nhỏ của ngày kế tiếp" },
+        { "id": "tt3", "ifText": "mình có một giờ rảnh", "thenText": "mình đi bộ hoặc vận động 10 phút ngoài trời" }
+      ]
+    },
+    "ngoai-man-hinh": {
+      "ask": "Việc ngoài màn hình thì làm ngay được. Bạn hẹn một lúc cụ thể nhé?",
+      "options": [
+        { "id": "nm1", "ifText": "mình tan học về", "thenText": "mình đi bộ hoặc đạp xe 15 phút trước khi cầm điện thoại" },
+        { "id": "nm2", "ifText": "tối nay mình rảnh", "thenText": "mình đọc sách giấy 10 phút thay cho một lượt lướt video" },
+        { "id": "nm3", "ifText": "cuối tuần này", "thenText": "mình rủ một người bạn đi chơi hoặc chơi thể thao không mang điện thoại" }
+      ]
+    }
+  },
+  "checkin": {
+    "ask": "Hôm trước bạn hẹn: {text} Bạn thử chưa?",
+    "yes": "Rồi, mình thử rồi",
+    "notYet": "Chưa, mai thử",
+    "change": "Đổi việc khác",
+    "yesSay": [
+      "Hay quá! Mình ghi nhận rồi, thung lũng có thêm một hạt sáng. Việc nhỏ nhưng là việc thật của bạn.",
+      "Tuyệt! Bạn đã làm điều mình hẹn. Mình thấy vui cho bạn đó.",
+      "Cảm ơn bạn đã thử. Thung lũng nhận thêm một hạt mới rồi."
+    ],
+    "notYetSay": "Không sao hết. Mình giữ lời hẹn đó, mai mình hỏi lại nhé. Hôm nay bạn có thể thử ngay cũng được.",
+    "changeSay": "Được, mình bỏ việc đó. Bạn muốn ghé phòng nào để chọn việc mới?",
+    "changeLater": "Để sau",
+    "goRoom": "Đi tới phòng {room}",
+    "bye": "Cảm ơn bạn",
+    "awayAsk": "Bạn về rồi à? Lần trước bạn thử: {name}. Thế nào?",
+    "awayLater": "Để lúc khác",
+    "careLine": "Nếu dạo này bạn thấy nặng nề, hãy nói chuyện với thầy cô hoặc người lớn bạn tin. Cần gấp thì gọi 111."
+  },
+  "timer": {
+    "remind": "Hôm nay vậy là đủ rồi. {promise}",
+    "remindPromise": "Mình đi làm việc vừa hẹn nhé: {text}",
+    "remindNoPromise": "Mình đứng dậy làm một việc nhỏ ngoài màn hình nhé, như uống nước hoặc đi bộ vài phút.",
+    "stay": "Ở thêm 5 phút",
+    "rest": "Mình nghỉ đây",
+    "staySay": "Được, 5 phút nữa mình nhắc lại nhé.",
+    "restLine": "Nghỉ thôi nào. Cảm ơn bạn đã ghé. Mình ở đây khi bạn quay lại.",
+    "back": "Quay lại",
+    "backSay": "Chào mừng bạn quay lại! Việc nhỏ vừa rồi thế nào?"
+  },
+  "vuon": {
+    "intro": "Thung lũng này lớn lên cùng bạn: mỗi việc bạn làm xong ngoài đời là thêm một hạt. Bỏ lỡ thì nó chỉ đứng yên nghỉ, không bao giờ héo.",
+    "stages": [
+      { "id": "luong-hoa", "name": "Luống hoa", "say": "Nhìn kìa, có luống hoa mới nở! Mỗi bông là một việc bạn đã làm ngoài đời." },
+      { "id": "den-da", "name": "Đèn đá", "say": "Quanh quảng trường có đèn đá sáng lên rồi. Bạn đang làm tốt đó." },
+      { "id": "dom-dom", "name": "Đom đóm", "say": "Có đom đóm bay quanh vườn. Chúng đến vì thung lũng đã ấm hơn." },
+      { "id": "cay-non", "name": "Cây non", "say": "Mấy cây non mới mọc ở rìa quảng trường. Chúng sẽ lớn từ từ, như thói quen của bạn." },
+      { "id": "chim", "name": "Đàn chim", "say": "Một đàn chim bay vòng trên trời. Bạn thử ngẩng đầu lên xem nhé." },
+      { "id": "cau-vong", "name": "Cầu vồng", "say": "Có cầu vồng mờ phía thác nước. Bạn nhìn về phía thác thử nhé." },
+      { "id": "buom", "name": "Bướm và luống hoa mới", "say": "Bướm về rồi, và có thêm hai luống hoa nữa. Vườn đông vui hơn rồi." },
+      { "id": "den-treo", "name": "Đèn treo cây", "say": "Mấy cái cây đã được treo đèn nhỏ. Cảm ơn bạn đã kiên nhẫn." },
+      { "id": "hat-sang", "name": "Hạt sáng trên hồ", "say": "Hạt sáng bay lên từ mặt hồ. Thung lũng đầy rồi. Từ giờ bạn nghỉ cũng được, nó sẽ không héo đâu." }
+    ]
+  },
+  "lobbyBack": "Chào mừng bạn quay lại sảnh."
+}

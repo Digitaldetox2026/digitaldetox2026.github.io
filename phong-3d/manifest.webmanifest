@@ -1,0 +1,16 @@
+{
+  "name": "Cơn thèm - D-RESET",
+  "short_name": "Cơn thèm",
+  "description": "90 giây ở cạnh bạn mỗi khi thấy muốn mở video ngắn.",
+  "lang": "vi",
+  "start_url": "con-them.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF6F2",
+  "theme_color": "#B85C5C",
+  "icons": [
+    { "src": "assets/icons/con-them-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icons/con-them-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

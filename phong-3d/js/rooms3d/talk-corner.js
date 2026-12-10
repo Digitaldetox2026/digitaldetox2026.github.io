@@ -2,11 +2,15 @@
 // (bộ câu hỏi hội thoại ở rooms/likert.js, cách tính điểm không đổi). Kết quả: gợi ý hiện thành biển chỉ đường trong phòng.
 import { buildTalkProps, SEAT_P, SEAT_R, signSpots } from './talk-props.js';
 import { createSignposts } from './signposts.js';
-import { openLikert } from '../rooms/likert.js';
+import { createCompare } from './talk-compare.js';
+import { openLikert, RETEST_KEY } from '../rooms/likert.js';
+import { retestIsDue, dayLabel } from '../rooms/likert-journey.js';
+import { load } from '../storage.js';
 
 export function createTalkRoom(built, ctx) {
   const c = built.center;
   const room = ctx.data.rooms.rooms.find((r) => r.id === 'nhan-thuc');
+  let noteIn = -1;    // đếm ngược (giây) tới lúc Reset nhắc ngày hẹn làm lại (sau khi nói xong câu chào của phòng)
   let startIn = -1;   // đếm ngược (giây) cho tới khi Reset ngồi xong và bắt đầu hỏi
 
   const props = buildTalkProps({ built, ctx, on: { sit } });
@@ -15,9 +19,17 @@ export function createTalkRoom(built, ctx) {
     group: built.group, picker: ctx.picker, rooms: ctx.data.rooms.rooms, spots: signSpots, faceTo: SEAT_P,
     onGo: (id) => ctx.goto(id, { open: true }),
   });
+  const compare = createCompare({ group: built.group });
   const seated = () => ctx.sitting === seat;
 
+  /** Đã hẹn làm lại sau 14 ngày: tới hẹn thì nhắc nhẹ, chưa tới thì cho biết ngày hẹn (làm sớm cũng được). */
+  function retestNote() {
+    const rt = load(RETEST_KEY), RJ = ctx.data.likert.journey.retest;
+    return rt && rt.due ? (retestIsDue(rt) ? RJ.due : RJ.pending.replace('{date}', dayLabel(rt.due))) : null;
+  }
+
   function sit() {
+    noteIn = -1;
     ctx.visit('nhan-thuc');
     const wasSeated = seated();
     if (!wasSeated) ctx.sitAt(seat);
@@ -26,7 +38,7 @@ export function createTalkRoom(built, ctx) {
   }
 
   function talk() {
-    openLikert(ctx, { signposts: signs });
+    openLikert(ctx, { signposts: signs, compare });
   }
 
   return {
@@ -39,13 +51,13 @@ export function createTalkRoom(built, ctx) {
       const x = SEAT_R.x + 1.4, z = SEAT_R.z + 1.0;
       return { x, z, pose: 'idle', face: Math.atan2(-x, 3 - z) };
     },
-    enter() { signs.hide(); startIn = -1; },
-    leave() { signs.hide(); startIn = -1; },
-    intro() { ctx.say(room.enter, 9000); ctx.mascot.play('point'); },
+    enter() { signs.hide(); compare.hide(); startIn = -1; noteIn = retestNote() ? 9.6 : -1; },
+    leave() { signs.hide(); compare.hide(); startIn = -1; noteIn = -1; },
     update(t, dt, isActive) {
-      props.update(t); signs.update(dt);
+      props.update(t); signs.update(dt); compare.update(dt);
       if (!isActive) return;
       props.setChairTag(!seated());
+      if (noteIn > 0) { noteIn -= dt; if (noteIn <= 0) { noteIn = -1; if (!seated()) { const n = retestNote(); if (n) ctx.say(n, 9000); } } }
       if (startIn > 0) { startIn -= dt; if (startIn <= 0) { startIn = -1; if (seated()) talk(); } }
     },
   };

@@ -97,3 +97,25 @@ export function buildIfThenBoard(T) {
   g.userData.setPlan = draw;
   return g;
 }
+
+/** Lịch nhắc: cột gỗ có tấm lịch 14 ô. Chạm để tạo file lịch .ics (stones-calendar-flow.js). title = chữ trên tấm lịch. */
+export function buildCalendarStand(title = 'Lịch nhắc') {
+  const g = new THREE.Group(), cv = document.createElement('canvas'); cv.width = 512; cv.height = 400;
+  const c = cv.getContext('2d'), font = (w, s) => `${w} ${s}px "Be Vietnam Pro", system-ui, sans-serif`;
+  c.fillStyle = '#fbf6ea'; c.fillRect(0, 0, 512, 400);
+  c.fillStyle = '#b85c5c'; c.fillRect(0, 0, 512, 92);
+  c.fillStyle = '#ffffff'; c.textAlign = 'center'; c.font = font(700, 50); c.fillText(title, 256, 64);
+  for (let i = 0; i < 14; i++) {
+    const x = 36 + (i % 7) * 62, y = 120 + Math.floor(i / 7) * 120;
+    c.fillStyle = '#efe4cf'; c.fillRect(x, y, 54, 100); c.fillStyle = '#6b4a2d'; c.font = font(700, 28); c.fillText(String(i + 1), x + 27, y + 58);
+  }
+  c.strokeStyle = '#d9c7a6'; c.lineWidth = 6; c.strokeRect(3, 3, 506, 394);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const dk = gw(darkWood);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.86), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); face.position.set(0, 1.35, 0.05); g.add(face);
+  const frame = new THREE.Mesh(hopBo(1.2, 0.96, 0.07, 0.025), dk); frame.position.set(0, 1.35, 0); g.add(frame);
+  for (const x of [-0.45, 0.45]) box(0.08, 0.95, 0.08, dk, x, 0.47, -0.02, g);
+  g.add(bongMem(1.4, 0.8, 0.5));
+  g.add(proxy(0.7, 1.2));
+  return g;
+}

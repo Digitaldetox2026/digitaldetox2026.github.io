@@ -13,6 +13,7 @@ import { ROOM_VARIANTS } from './rooms3d/index.js';
 import { createSoundscape } from './nature-audio.js';
 import { manifest, loadSkyHDR } from './assets.js';
 import { load as loadPref, save as savePref } from './storage.js';
+import { createJourney } from './journey/index.js';
 
 const loadJson = (n) => fetch(`data/${n}.json`).then((r) => { if (!r.ok) throw new Error(n); return r.json(); });
 const ease = (k) => k * k * (3 - 2 * k);
@@ -108,13 +109,15 @@ async function boot() {
 
   /* ---------- mục tiêu của người dẫn đường ---------- */
   function goalDoorIndex() {
+    const sug = journey.getSuggested().find((id) => !visited.has(id) && list.some((r) => r.id === id)); // phòng Reset gợi ý (vd. sau bộ câu hỏi)
+    if (sug) return list.findIndex((r) => r.id === sug);
     for (const id of ['nhan-thuc', 'thu-thach', 'chanh-niem']) {
       if (!visited.has(id)) return list.findIndex((r) => r.id === id);
     }
     return -1;
   }
   function goalPos() {
-    if (zone === 'lobby') { const i = goalDoorIndex(); return i < 0 ? null : lobby.doors[i].pos; }
+    if (zone === 'lobby') { const sp = journey.pointSpot(); if (sp) return sp; const i = goalDoorIndex(); return i < 0 ? null : lobby.doors[i].pos; }
     const b = built[zone];
     const vg = b.variant && b.variant.goal && b.variant.goal(); // phòng có nội thất riêng chỉ mục tiêu của nó (ví dụ viên đá kế tiếp)
     if (vg) return vg;
@@ -144,7 +147,7 @@ async function boot() {
         zone = 'lobby';
         if (door) { player.copy(door.back); controls.yaw = door.phi; } else { player.copy(lobby.start); controls.yaw = lobby.startYaw; }
         controls.pitch = 0;
-        say(from === 'lobby' ? rooms.lobby.greet : rooms.lobby.back, 8000);
+        say(from === 'lobby' ? rooms.lobby.greet : rooms.lobby.back, 8000); journey.onLobby();
       } else {
         zone = id; player.copy(built[id].spawn); controls.yaw = 0; controls.pitch = 0;
         if (built[id].variant) built[id].variant.enter();
@@ -273,6 +276,10 @@ async function boot() {
   controls.onTap = (x, y) => { if (started) audio.unlock(); picker.tap(x, y); };
   controls.onHover = (x, y) => picker.hover(x, y);
   ctx.picker = picker;
+  // vòng hành trình (lời hẹn, hỏi lại, nhắc nghỉ, thung lũng lớn lên): xem docs/3d-song/API_JOURNEY.md
+  const journey = await createJourney({ ctx, lobbyGroup: lobby.group, host: { zone: () => zone, started: () => started, calm: () => started && !fading && !overview && !busy(),
+    inSession: () => !!(zone !== 'lobby' && built[zone].variant && built[zone].variant.busy && built[zone].variant.busy()) } });
+  ctx.journey = journey;
   valley.benches.forEach((b) => picker.register({
     object: b.group, reach: 9, haloAt: [0, 0.9, 0], haloSize: 1.3, haloColor: 0xd9f99d,
     enabled: () => zone === 'lobby' && sitting !== b, onTap: () => sitOn(b),
@@ -295,7 +302,7 @@ async function boot() {
   const liteBtn = $('#litebtn');
   const applyLite = () => {
     renderer.setPixelRatio(lite ? 1 : Math.min(devicePixelRatio, 1.75));
-    valley.setLite(lite); resize();
+    valley.setLite(lite); journey.setLite(lite); resize();
     for (const b of Object.values(built)) if (b.variant && b.variant.screen) b.variant.screen.setLite(lite);
     for (const b of Object.values(built)) if (b.variant && b.variant.setLite) b.variant.setLite(lite);
     liteBtn.classList.toggle('on', lite); liteBtn.setAttribute('aria-pressed', String(lite));
@@ -402,7 +409,7 @@ async function boot() {
       }
       // đứng yên lâu thì người dẫn đường nhắc
       const inSession = zone !== 'lobby' && built[zone].variant && built[zone].variant.busy && built[zone].variant.busy();
-      idleFor = sp < 0.3 && !busy() && !sitting && !inSession ? idleFor + dt : 0;
+      idleFor = sp < 0.3 && !busy() && !sitting && !inSession && !journey.pointSpot() ? idleFor + dt : 0;
       if (idleFor > 8 && t - lastHint > 20) {
         lastHint = t; idleFor = 0; guide.play('point');
         say(zone === 'lobby' ? rooms.lobby.hint : roomById(zone).hint || (roomPost() ? rooms.postHint : (visited.has(zone) ? rooms.exitHint : rooms.roomHint)), 8000);
@@ -416,6 +423,7 @@ async function boot() {
     }
     lobby.update(t, dt, player, goalDoorIndex());
     valley.update(t, dt, camera.position);
+    journey.update(t, dt);
     picker.update(t);
     if (soundscape) soundscape.listener(player, controls.yaw);
     Object.values(built).forEach((b) => { b.update(t); if (b.variant) b.variant.update(t, dt, zone === b.room.id); });
@@ -428,17 +436,22 @@ async function boot() {
   /* ---------- màn chào ---------- */
   $('#splash-title').textContent = rooms.welcome.title;
   $('#splash-text').textContent = rooms.welcome.text;
+  const GOTO_ROOM = (() => { const g = new URLSearchParams(location.search).get('goto'); return g && roomById(g) ? g : null; })();
   const go = $('#splash-go');
-  go.textContent = rooms.welcome.button;
-  go.addEventListener('click', () => {
-    audio.unlock(); started = true; $('#splash').hidden = true;
+  go.textContent = GOTO_ROOM ? `Vào phòng ${roomById(GOTO_ROOM).name}` : rooms.welcome.button;
+  const start = () => {
+    try { audio.unlock(); } catch (e) { /* âm thanh chưa mở khoá thì thôi */ }
+    started = true; $('#splash').hidden = true;
     if (!soundscape) { try { soundscape = createSoundscape({ waterAt: valley.waterAt, treeSpots: valley.treeSpots }); } catch (err) { console.warn('Âm thanh thiên nhiên lỗi', err); } }
     if (soundscape) soundscape.setLobby(true);
     snapGuide(); updateMenuHighlight();
+    if (GOTO_ROOM) { goto(GOTO_ROOM); return; } // ?goto=<mã phòng>: mở thẳng phòng (chế độ lớp học)
     overview = true; ov = 1; introUntil = tt + 6; // mở đầu bằng toàn cảnh rồi hạ xuống mắt nhìn
     guide.play('wave'); say(rooms.lobby.greet, 12000);
-  });
+  };
+  go.addEventListener('click', start);
   go.disabled = false;
+  if (GOTO_ROOM) start(); // ?goto=<mã phòng> (trang lớp học): vào thẳng phòng, không cần bấm "Vào" (âm thanh sẽ mở khoá ở lần chạm đầu)
 
   // dùng cho kiểm thử trong trình duyệt
   window.mascotAPI = { play: (n) => guide.play(n), say };

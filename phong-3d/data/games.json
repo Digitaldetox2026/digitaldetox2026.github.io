@@ -1,7 +1,7 @@
 {
   "_ghiChu": "Chữ của phòng Trò chơi (3D). Mỗi ý khoa học có trường nguon (mã S1-S14 ở docs/KE_HOACH_TRAI_NGHIEM_CHUA_LANH.md). 6 tình huống chép từ mini-game của web D-RESET (site-src), đã soát: không có câu 'đã chứng minh' hay số liệu.",
-  "intro": "Phòng luyện chú ý có hai góc chơi. Bên trái là bàn tình huống, bên phải là giá đèn lồng. Chạm chuông đồng ở mỗi góc để bắt đầu nhé.",
-  "plaque": { "table": "Bàn tình huống", "lanterns": "Đèn chú ý" },
+  "intro": "Phòng luyện chú ý có ba góc chơi: bàn tình huống ở bên trái, giá đèn lồng ở phía sau, và bức tranh Nhìn lâu bên phải. Chạm chuông hoặc chạm vào tranh để bắt đầu nhé.",
+  "plaque": { "table": "Bàn tình huống", "lanterns": "Đèn chú ý", "look": "Nhìn lâu" },
   "bell": { "start": "Bắt đầu", "next": "Tiếp", "again": "Chơi lại", "stop": "Dừng" },
   "table": {
     "choiceGood": "Giúp mình",
@@ -78,5 +78,73 @@
     "stopped": "Mình dừng ở đây nhé, không sao đâu. Khi nào muốn thử lại thì chạm chuông.",
     "thresholds": { "high": 0.8, "mid": 0.5 },
     "trials": 24
+  },
+  "look": {
+    "_ghiChu": "Góc Nhìn lâu. Mỗi bộ tranh (sets) có params dùng để vẽ; đáp án phải khớp params (test world/tests/games-look.test.mjs kiểm). check.count = số trong params; check.color = [tên mảng, vị trí] hoặc tên khoá màu. Nguồn ý khoa học: S16 (so với chính mình).",
+    "cover": "Nhìn lâu",
+    "coverHint": "Chạm để xem tranh",
+    "enough": "Xem đủ rồi",
+    "intro": "Góc thứ ba tên là Nhìn lâu. Mình mở một bức tranh có nhiều chi tiết nhỏ, bạn cứ nhìn thong thả. Hết giờ mình che tranh lại và hỏi ba câu. Chỉ để xem hôm nay chú ý của mình thế nào, không phải bài kiểm tra, và mình cũng không hứa nó luyện được não.",
+    "prev": "Lần trước bạn nhớ {p}/{t}. Mình chỉ so bạn với chính bạn thôi.",
+    "askTime": "Bạn muốn ngắm bao lâu?",
+    "seconds": "{s} giây",
+    "later": "Để sau",
+    "laterSay": "Được, khi nào muốn thì chạm vào tranh nhé.",
+    "durations": [60, 90, 120],
+    "watchStart": "Mình mở tranh rồi. Cứ nhìn thong thả, không cần cố nhớ gì. Không có gì nhấp nháy đâu.",
+    "watchMid": "Còn khoảng một nửa thời gian. Bạn thử nhìn những góc tranh mà lúc đầu mình chưa để ý.",
+    "watchEnd": "Hết giờ rồi, mình che tranh lại nhé.",
+    "questionsIntro": "Mình hỏi ba câu. Nhớ được bao nhiêu cũng không sao.",
+    "right": ["Đúng rồi.", "Bạn nhớ đúng đó.", "Chuẩn rồi."],
+    "wrong": "Đáp án là: {a}. Chi tiết nhỏ dễ lọt qua là chuyện bình thường.",
+    "next": "Tiếp",
+    "result": "Hôm nay bạn nhớ đúng {n}/{t} câu. Mình mở tranh ra lại để bạn đối chiếu.",
+    "compareMore": "Lần trước bạn nhớ {p}/{t}, hôm nay {n}/{t}. Nhiều hơn một chút.",
+    "compareSame": "Lần trước bạn nhớ {p}/{t}, hôm nay cũng {n}/{t}.",
+    "compareLess": "Lần trước bạn nhớ {p}/{t}, hôm nay {n}/{t}. Có hôm mệt hoặc đang nghĩ chuyện khác, không sao cả.",
+    "compareNote": "Tranh mỗi lần một khác, nên số này chỉ để bạn tham khảo.",
+    "first": "Đây là lần đầu bạn ngắm, mình lưu lại trên máy bạn để lần sau so với chính bạn.",
+    "note": "Mình không chấm điểm bạn và không chẩn đoán gì cả. Ghi lại để thấy mình thay đổi ra sao qua từng lần, chỉ so với chính mình.",
+    "noteSource": "S16",
+    "safety": "Nếu bạn thấy khó tập trung kéo dài, hãy nói với thầy cô hoặc người lớn bạn tin; cần người nghe thì gọi 111.",
+    "stopped": "Mình dừng ở đây nhé. Khi nào muốn thì chạm vào tranh.",
+    "colors": {
+      "xanh": { "ten": "xanh dương", "hex": "#4f8fd6" },
+      "vang": { "ten": "vàng", "hex": "#f2c14e" },
+      "hong": { "ten": "hồng", "hex": "#ee8fb0" },
+      "tim": { "ten": "tím", "hex": "#8a63c8" },
+      "cam": { "ten": "cam", "hex": "#ee8a3a" },
+      "luc": { "ten": "xanh lá", "hex": "#4fae6a" },
+      "do": { "ten": "đỏ", "hex": "#d9453d" }
+    },
+    "sets": [
+      {
+        "id": "lang-ho", "title": "Làng bên hồ",
+        "params": { "birds": 5, "boats": 2, "fruitTrees": 3, "windows": ["xanh", "vang", "hong", "tim"] },
+        "questions": [
+          { "ask": "Có mấy con chim bay trên trời?", "options": ["3", "4", "5", "6"], "answer": 2, "check": { "count": "birds" } },
+          { "ask": "Cửa sổ của ngôi nhà thứ ba từ trái sang có màu gì?", "options": ["vàng", "tím", "hồng", "xanh dương"], "answer": 2, "check": { "color": ["windows", 2] } },
+          { "ask": "Trên hồ có mấy chiếc thuyền buồm?", "options": ["1", "2", "3", "4"], "answer": 1, "check": { "count": "boats" } }
+        ]
+      },
+      {
+        "id": "ban-hoc", "title": "Góc bàn học",
+        "params": { "pencils": 6, "books": 4, "mug": "cam" },
+        "questions": [
+          { "ask": "Trong ống bút có mấy cây bút?", "options": ["4", "5", "6", "7"], "answer": 2, "check": { "count": "pencils" } },
+          { "ask": "Chồng sách trên bàn có mấy quyển?", "options": ["2", "3", "4", "5"], "answer": 2, "check": { "count": "books" } },
+          { "ask": "Chiếc cốc trên bàn có màu gì?", "options": ["xanh lá", "cam", "đỏ", "tím"], "answer": 1, "check": { "color": "mug" } }
+        ]
+      },
+      {
+        "id": "vuon-hoa", "title": "Vườn hoa",
+        "params": { "butterflies": 4, "red": 5, "snail": "tim" },
+        "questions": [
+          { "ask": "Có mấy con bướm đang bay?", "options": ["3", "4", "5", "6"], "answer": 1, "check": { "count": "butterflies" } },
+          { "ask": "Trong vườn có mấy bông hoa màu đỏ?", "options": ["4", "5", "6", "7"], "answer": 1, "check": { "count": "red" } },
+          { "ask": "Vỏ con ốc sên có màu gì?", "options": ["xanh lá", "tím", "vàng", "cam"], "answer": 1, "check": { "color": "snail" } }
+        ]
+      }
+    ]
   }
 }

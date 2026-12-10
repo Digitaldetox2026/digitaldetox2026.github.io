@@ -17,11 +17,11 @@ function icon(name) {
 /** Trả về phần tử hướng dẫn. topics: danh sách id chủ đề cần hiện (không truyền = tất cả). */
 export function phoneGuideView(guide, { topics, onBack } = {}) {
   let platform = 'iphone';
-  const list = guide.topics.filter((t) => !topics || topics.includes(t.id));
+  const list = guide.topics.filter((t) => (topics ? topics.includes(t.id) : !t.chiKhiChon));   // chiKhiChon: chỉ hiện khi phòng gọi đúng mục này (vd. Hiểu cơ chế), không lẫn vào bảng đầy đủ
   const box = el('div', { class: 'pg' });
 
   function render() {
-    box.replaceChildren(
+    box.replaceChildren(...[
       onBack ? btn('← Quay lại', onBack, 'ghost') : null,
       el('h3', {}, guide.title),
       el('div', { class: 'tabs', role: 'tablist' }, guide.platforms.map((p) =>
@@ -35,7 +35,7 @@ export function phoneGuideView(guide, { topics, onBack } = {}) {
         t.sources.some((s) => s.p === platform)
           ? el('p', { class: 'small' }, 'Nguồn chính thức: ', t.sources.filter((s) => s.p === platform).map((s, i) => [i ? ' · ' : '',
             el('a', { href: s.url, target: '_blank', rel: 'noopener' }, s.label)]))
-          : null)));
+          : null))].filter(Boolean));   // replaceChildren biến null thành chữ "null": bỏ phần tử rỗng
   }
   render();
   return box;

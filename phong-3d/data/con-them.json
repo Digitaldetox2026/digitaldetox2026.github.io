@@ -1,0 +1,131 @@
+{
+  "_ghiChu": "Chữ của trang Cơn thèm (con-them.html). Nguon S15 = Bowen & Marlatt (2009), kỹ thuật 'lướt cơn thèm': cơn muốn lên rồi xuống như con sóng, quan sát thay vì làm theo ngay. Nguon S16 = Ryan & Deci (2000): tự chọn (tự chủ). Không số liệu, không chẩn đoán, không cấm đoán.",
+  "tieuDe": "Cơn thèm",
+  "veThe": "Về thế giới D-RESET",
+  "tiep": "Tiếp",
+  "boQua": "Bỏ qua bước này",
+  "buoc": "Bước {n}/{total}",
+  "chao": "Chào bạn. Mình là Reset. Mình ở cạnh bạn khoảng 90 giây nhé. Bạn không làm gì sai cả.",
+  "an": {
+    "text": "Nếu cảm giác này kéo dài hoặc làm bạn thấy nặng nề, hãy nói chuyện với thầy cô hoặc một người lớn bạn tin. Cần gấp thì gọi 111."
+  },
+  "b1": {
+    "hoi": "Bạn đang muốn mở gì?",
+    "phu": "Chạm vào một ô. Không có đáp án đúng hay sai.",
+    "chon": [
+      { "id": "video", "nhan": "Video ngắn (TikTok, Reels, Shorts)" },
+      { "id": "mxh", "nhan": "Mạng xã hội, tin nhắn" },
+      { "id": "game", "nhan": "Trò chơi trên điện thoại" },
+      { "id": "xem", "nhan": "Phim hoặc video dài" },
+      { "id": "khac", "nhan": "Chưa rõ, chỉ muốn cầm điện thoại" }
+    ],
+    "phanHoi": {
+      "video": "Ừ, video ngắn kéo rất dễ. Mình ghi nhận rồi.",
+      "mxh": "Ừ, muốn xem có ai nhắn không là chuyện rất thường.",
+      "game": "Ừ, muốn chơi một ván là chuyện thường.",
+      "xem": "Ừ, muốn xem tiếp một tập nữa là chuyện thường.",
+      "khac": "Không sao. Tay muốn cầm máy cũng là một cảm giác đáng để ý."
+    }
+  },
+  "b2": {
+    "hoi": "Lúc này bạn thấy trong người thế nào?",
+    "phu": "Chọn cái gần đúng nhất.",
+    "chon": [
+      { "id": "chan", "nhan": "Chán" },
+      { "id": "met", "nhan": "Mệt" },
+      { "id": "buon", "nhan": "Buồn hoặc căng thẳng" },
+      { "id": "quen", "nhan": "Chỉ là quen tay" }
+    ],
+    "phanHoi": {
+      "chan": "Chán là một cảm giác bình thường. Nó cũng đi qua được.",
+      "met": "Mệt thì tay hay tìm cái gì đó dễ dàng. Mình hiểu.",
+      "buon": "Cảm ơn bạn đã gọi tên nó. Gọi tên được là một bước rồi.",
+      "quen": "Tay quen mở máy là chuyện hay gặp. Mình cùng để ý nó nhé."
+    },
+    "antoanBuon": "Nếu nỗi buồn hay căng thẳng kéo dài, bạn có thể nói với thầy cô hoặc một người lớn bạn tin. Cần gấp thì gọi 111."
+  },
+  "b3": {
+    "hoi": "Mình thở chậm cùng nhau nhé.",
+    "phu": "Vòng tròn nở ra thì hít vào, thu lại thì thở ra. Thở nhẹ thôi, thấy khó chịu thì cứ thở như bình thường.",
+    "hit": "Hít vào",
+    "tho": "Thở ra",
+    "xong": "Tốt lắm. Giờ mình nhìn xem cơn muốn đang ở đâu."
+  },
+  "b4": {
+    "hoi": "Cơn muốn giống một con sóng.",
+    "dong": [
+      "Nó lên, lên tới đỉnh, rồi tự xuống.",
+      "Bạn không cần làm theo nó ngay, cũng không cần đẩy nó đi. Chỉ cần nhìn nó, như ngồi bên bờ biển."
+    ],
+    "nhacLai": "Nhìn xem cơn muốn trong người bạn bây giờ ở đâu trên con sóng.",
+    "hoiLai": "Bây giờ cơn muốn thế nào?",
+    "chon": [
+      { "id": "manh", "nhan": "Vẫn khá mạnh", "phanHoi": "Không sao. Sóng lớn cũng có lúc xuống. Mình qua bước tiếp, bạn vẫn là người chọn." },
+      { "id": "xuong", "nhan": "Đang dịu xuống", "phanHoi": "Bạn vừa nhìn nó mà không làm theo. Đó là một việc khó, bạn làm được rồi." },
+      { "id": "nhe", "nhan": "Nhẹ hơn lúc đầu", "phanHoi": "Vậy là sóng đã xuống một chút. Bạn tự nhìn thấy nó, không ai bảo bạn cả." }
+    ],
+    "xem": "Con sóng đang chạy. Bạn nhìn theo chấm tròn."
+  },
+  "b5": {
+    "hoi": "Chọn một việc nhỏ cho tay và đầu, khoảng 5 phút.",
+    "phu": "Bạn tự chọn. Việc nào cũng được, hoặc cứ để đó và quay lại sau.",
+    "tuChon": "Mình tự nghĩ việc khác",
+    "viec": {
+      "chan": [
+        { "id": "chan1", "nhan": "Đứng dậy, đi quanh nhà một vòng và uống nước" },
+        { "id": "chan2", "nhan": "Vẽ nguệch ngoạc hoặc viết ba điều mình nghĩ ra trên giấy" },
+        { "id": "chan3", "nhan": "Mở nhạc thích rồi làm việc tay nhẹ: gấp đồ, dọn bàn" }
+      ],
+      "met": [
+        { "id": "met1", "nhan": "Nằm hoặc ngồi yên, nhắm mắt 3 phút, không cầm điện thoại" },
+        { "id": "met2", "nhan": "Rửa mặt bằng nước mát" },
+        { "id": "met3", "nhan": "Duỗi tay chân, vươn vai thật chậm 10 lần" }
+      ],
+      "buon": [
+        { "id": "buon1", "nhan": "Nhắn hoặc nói chuyện với một người bạn tin" },
+        { "id": "buon2", "nhan": "Viết ra giấy cảm giác của mình, không cần hay" },
+        { "id": "buon3", "nhan": "Ra chỗ có ánh sáng tự nhiên, hít thở và nhìn xa 2 phút" }
+      ],
+      "quen": [
+        { "id": "quen1", "nhan": "Đặt điện thoại úp xuống, xa tầm tay, rồi làm một việc khác" },
+        { "id": "quen2", "nhan": "Cầm một vật khác thay điện thoại: quyển sách, quả bóng nhỏ" },
+        { "id": "quen3", "nhan": "Đứng dậy đổi chỗ ngồi" }
+      ]
+    },
+    "phanHoi": "Hay đó, là bạn tự chọn nhé."
+  },
+  "b6": {
+    "hoi": "Nếu bạn vẫn muốn xem thì cũng không sao.",
+    "phu": "Mình chỉ rủ bạn đặt hẹn giờ 10 phút trước khi mở. Hết giờ thì bạn tự quyết dừng hay xem tiếp.",
+    "datHen": "Đặt hẹn 10 phút rồi xem",
+    "diLam": "Mình đi làm việc vừa chọn",
+    "nhacDongHo": "Hẹn giờ trong trang này chỉ chạy khi trang còn mở. Bạn nên đặt thêm hẹn giờ 10 phút trong ứng dụng Đồng hồ của điện thoại.",
+    "dangDem": "Còn lại",
+    "henXong": "Hết 10 phút rồi. Bạn thấy sao? Dừng lại hay xem tiếp là do bạn chọn.",
+    "dung": "Mình dừng ở đây",
+    "tiepXem": "Mình xem thêm một chút",
+    "huyHen": "Không cần hẹn nữa"
+  },
+  "xong": {
+    "hoi": "Xong rồi. Cảm ơn bạn đã ở lại 90 giây.",
+    "dong": [
+      "Mình nhớ lại điều bạn vừa làm, để cái thung lũng trong thế giới D-RESET lớn thêm một chút.",
+      "Lần sau cơn muốn lại đến, bạn cứ quay lại đây. Không ai đếm hay chấm điểm bạn cả."
+    ],
+    "viec": "Việc bạn chọn",
+    "veThe": "Về thế giới D-RESET",
+    "lamLai": "Làm lại từ đầu"
+  },
+  "ghim": {
+    "tieuDe": "Thêm Cơn thèm vào màn hình chính",
+    "phu": "Để lúc cần chỉ cần chạm một cái là mở.",
+    "android": {
+      "ten": "Android (Chrome)",
+      "buoc": ["Mở trang này bằng Chrome.", "Chạm vào nút ba chấm ở góc trên bên phải.", "Chọn \"Thêm vào màn hình chính\" (hoặc \"Cài đặt ứng dụng\").", "Chạm \"Thêm\"."]
+    },
+    "iphone": {
+      "ten": "iPhone (Safari)",
+      "buoc": ["Mở trang này bằng Safari.", "Chạm nút Chia sẻ (hình ô vuông có mũi tên lên).", "Cuộn xuống, chọn \"Thêm vào MH chính\".", "Chạm \"Thêm\" ở góc trên bên phải."]
+    }
+  }
+}

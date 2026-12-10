@@ -3,59 +3,86 @@
   "hint": "Thử chạm vào quả bóng, xe đạp hay ghế mây xem. Mỗi món có một gợi ý nhỏ cho hôm nay.",
   "items": [
     {
-      "id": "sach", "name": "Đọc sách giấy", "icon": "📖", "tag": "Đọc sách",
+      "id": "sach",
+      "name": "Đọc sách giấy",
+      "icon": "📖",
+      "tag": "Đọc sách",
       "suggestions": [
         "Chọn một cuốn sách giấy bạn thích, đọc thử 10 phút ở chỗ có ánh sáng tự nhiên nhé.",
         "Để điện thoại ở phòng khác rồi đọc vài trang. Đọc xong, kể lại cho ai đó một chi tiết bạn nhớ.",
         "Chưa có sách? Mượn bạn bè hoặc thư viện trường một cuốn mỏng cũng được."
       ],
-      "chon": "Chốt nhé: hôm nay bạn thử đọc vài trang sách giấy."
+      "chon": "Chốt nhé: hôm nay bạn thử đọc vài trang sách giấy.",
+      "invite": "Mình định đọc sách giấy 10 phút, bạn đọc cùng mình rồi kể nhau nghe nhé?"
     },
     {
-      "id": "xe", "name": "Đạp xe hoặc đi bộ", "icon": "🚲", "tag": "Đạp xe",
+      "id": "xe",
+      "name": "Đạp xe hoặc đi bộ",
+      "icon": "🚲",
+      "tag": "Đạp xe",
       "suggestions": [
         "Thử đạp xe một vòng quanh xóm 15 phút nhé. Nhớ đội mũ bảo hiểm và đi nơi an toàn.",
         "Đi bộ quanh khu nhà 10 phút, thử đếm xem bạn nghe được mấy loại âm thanh.",
         "Thử đi dạo gần cây xanh một lúc, xem đầu óc có thư thái hơn không nhé."
       ],
       "nguon": "S3, S4",
-      "chon": "Chốt nhé: hôm nay bạn đạp xe hoặc đi bộ một chút ngoài trời."
+      "chon": "Chốt nhé: hôm nay bạn đạp xe hoặc đi bộ một chút ngoài trời.",
+      "invite": "Chiều nay đi bộ hoặc đạp xe 15 phút với mình không?",
+      "an_toan": "Đi xe thì nhớ đội mũ bảo hiểm. Đi xa hơn quanh xóm thì báo người lớn trong nhà biết bạn đi đâu và mấy giờ về nhé."
     },
     {
-      "id": "bong", "name": "Thể thao", "icon": "⚽", "tag": "Chơi bóng",
+      "id": "bong",
+      "name": "Thể thao",
+      "icon": "⚽",
+      "tag": "Chơi bóng",
       "suggestions": [
         "Rủ một người bạn ra sân, chuyền bóng với nhau 15 phút nhé.",
         "Khởi động nhẹ rồi chạy bộ chậm 10 phút, vừa sức bạn thôi.",
         "Mang giày thoải mái, mang theo nước. Thấy mệt thì nghỉ, không cần cố."
       ],
-      "chon": "Chốt nhé: hôm nay bạn vận động một chút, vừa sức mình."
+      "chon": "Chốt nhé: hôm nay bạn vận động một chút, vừa sức mình.",
+      "invite": "Ra sân chuyền bóng với mình 15 phút không?",
+      "an_toan": "Ra sân thì mang nước, thấy mệt thì nghỉ. Đi xa nhà thì báo người lớn biết bạn đi đâu, đi cùng ai."
     },
     {
-      "id": "ve", "name": "Vẽ hoặc sở thích", "icon": "🎨", "tag": "Vẽ",
+      "id": "ve",
+      "name": "Vẽ hoặc sở thích",
+      "icon": "🎨",
+      "tag": "Vẽ",
       "suggestions": [
         "Lấy giấy bút, vẽ thứ bạn nhìn thấy ngoài cửa sổ trong 10 phút. Không cần đẹp, chỉ cần vui.",
         "Thử một sở thích làm bằng tay: gấp giấy, đan, chơi đàn hoặc nấu một món đơn giản.",
         "Viết hoặc vẽ ra ba điều bạn thấy dễ chịu hôm nay."
       ],
-      "chon": "Chốt nhé: hôm nay bạn làm một việc bằng đôi tay."
+      "chon": "Chốt nhé: hôm nay bạn làm một việc bằng đôi tay.",
+      "invite": "Mình định ngồi vẽ 10 phút, bạn vẽ cùng mình nhé?"
     },
     {
-      "id": "picnic", "name": "Gặp bạn bè, gia đình", "icon": "🧺", "tag": "Picnic",
+      "id": "picnic",
+      "name": "Gặp bạn bè, gia đình",
+      "icon": "🧺",
+      "tag": "Picnic",
       "suggestions": [
         "Nhắn rủ một người bạn hoặc người thân đi uống nước, vừa nói chuyện vừa để điện thoại trong túi.",
         "Ăn một bữa cùng gia đình, để điện thoại ở xa. Hỏi nhau hôm nay có chuyện gì vui.",
         "Hẹn bạn bè một buổi dã ngoại nhỏ ở công viên gần nhà, mỗi người mang một món."
       ],
-      "chon": "Chốt nhé: hôm nay bạn dành thời gian cho một người thật."
+      "chon": "Chốt nhé: hôm nay bạn dành thời gian cho một người thật.",
+      "invite": "Cuối tuần này mình đi uống nước hoặc picnic nhỏ nhé, mỗi người mang một món?",
+      "an_toan": "Gặp bạn ở nơi quen và đông người, đi xa thì báo người lớn biết bạn đi đâu và mấy giờ về nhé."
     },
     {
-      "id": "cay", "name": "Chăm cây hoặc việc nhà", "icon": "🪴", "tag": "Chăm cây",
+      "id": "cay",
+      "name": "Chăm cây hoặc việc nhà",
+      "icon": "🪴",
+      "tag": "Chăm cây",
       "suggestions": [
         "Tưới cây rồi nhìn kỹ lá một chút, xem có lá mới nào chưa.",
         "Dọn góc học tập 10 phút. Làm xong nhìn gọn gàng sẽ dễ chịu lắm.",
         "Giúp gia đình một việc nhỏ như phơi quần áo hoặc rửa chén, rồi xem mình thấy sao."
       ],
-      "chon": "Chốt nhé: hôm nay bạn chăm một việc nhỏ ở nhà."
+      "chon": "Chốt nhé: hôm nay bạn chăm một việc nhỏ ở nhà.",
+      "invite": "Mình định dọn góc học tập 10 phút, bạn làm cùng mình không?"
     }
   ],
   "ask": {
@@ -69,5 +96,41 @@
     "goodbye": "Tạm biệt Reset",
     "stay": "Ở lại vườn thêm chút",
     "after": "Hẹn gặp lại bạn nhé!"
+  },
+  "choose": {
+    "go": "Mình đi đây",
+    "invite": "Rủ bạn cùng đi",
+    "stay": "Ở lại vườn thêm chút",
+    "intro": "Bạn có thể rủ một người bạn đi cùng. Mình soạn sẵn câu rủ, bạn tự gửi cho ai bạn muốn nhé."
+  },
+  "invite": {
+    "shared": "Xong rồi. Bạn tự chọn người nhận và bấm gửi nhé, mình không gửi gì thay bạn.",
+    "copied": "Mình đã sao chép câu rủ. Bạn dán vào tin nhắn rồi tự gửi cho ai bạn muốn nhé.",
+    "fail": "Máy này chưa cho sao chép. Bạn tự chép câu này nhé:",
+    "cancel": "Không sao, khi nào muốn rủ thì bấm lại nhé."
+  },
+  "veil": {
+    "line": "Mình đi làm việc thật đây. Màn hình tối đi để bạn nhìn ra ngoài. Xong thì bấm nút bên dưới để quay về nhé.",
+    "back": "Mình về rồi",
+    "clockShow": "Hiện đồng hồ",
+    "clockHide": "Ẩn đồng hồ"
+  },
+  "back": {
+    "ask": "Chào mừng bạn về! Lần này bạn thử: {name}. Thế nào?",
+    "feel": [
+      {
+        "label": "Vui, nhẹ nhõm",
+        "say": "Nghe thích quá! Cảm giác này là của riêng bạn, bạn tự làm ra đấy."
+      },
+      {
+        "label": "Bình thường",
+        "say": "Thế cũng tốt rồi. Bạn đã bước ra khỏi màn hình, vậy là đủ cho hôm nay."
+      },
+      {
+        "label": "Hơi mệt hoặc khó chịu",
+        "say": "Không sao đâu, có hôm như vậy. Lần sau thử việc nhẹ hơn hoặc ngắn hơn cũng được. Nếu bạn thấy nặng nề, hãy kể với thầy cô hoặc người lớn bạn tin; cần gấp thì gọi 111."
+      }
+    ],
+    "done": "Mình ghi lại cho bạn rồi. Một hạt mới sẽ mọc ở thung lũng ngoài sảnh."
   }
 }

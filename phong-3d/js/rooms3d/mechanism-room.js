@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { buildShell, makeTweens, spotlight } from './mechanism-shell.js';
 import { buildScroll, buildBox, buildTv, buildMirror, buildFinal, mergeStatic } from './mechanism-exhibits.js';
 import { createSignposts } from './signposts.js';
+import { createTrap } from './mechanism-trap.js';
 import { label, mat } from './parts.js';
 import { vatLieu, hopBo } from '../real/vatlieu.js';
 import { openPanel, el } from '../ui.js';
@@ -26,7 +27,7 @@ export function createMechanismRoom(built, ctx) {
   if (!D) return null;                         // không đọc được chữ: để phòng chạy kiểu "Bản demo" cũ
   const group = built.group, picker = ctx.picker, c = built.center, X = D.exhibits, L = D.labels;
   const tw = makeTweens();
-  const seen = load('mechanism.seen', {});
+  const seen = location.search.includes('seen4') ? { scroll: true, box: true, tv: true, mirror: true } : load('mechanism.seen', {});   // ?seen4: kiểm thử, coi 4 hiện vật đầu đã xem
   let active = false, running = false, focus = -1, introSaid = false;
   const mState = { taps: 0, many: false };
 
@@ -69,6 +70,8 @@ export function createMechanismRoom(built, ctx) {
     p.body.append(el('p', {}, B.intro), ...B.items.map((it) => el('div', { class: 'card' }, el('b', {}, it.ten), el('p', { class: 'small' }, it.nguon), el('p', {}, it.muc))), el('p', { class: 'small' }, B.foot));
   }
 
+  const trap = createTrap({ ctx, T: D.trap });
+
   /* ---- biển chỉ đường tới phòng khác (hiện ở cuối vòng) ---- */
   const signs = createSignposts({
     group, picker, rooms: ctx.data.rooms.rooms, faceTo: { x: 0, z: 4 },
@@ -89,7 +92,7 @@ export function createMechanismRoom(built, ctx) {
 
   /* ---- chạy lời thoại ---- */
   function stopAll() {
-    token++; running = false; tw.clear();
+    trap.cancel(); token++; running = false; tw.clear();
     for (const id of IDS) if (ex[id].reset) ex[id].reset();
   }
   let token = 0;
@@ -187,7 +190,10 @@ export function createMechanismRoom(built, ctx) {
     signs.show([{ room: 'thoi-quen' }, { room: 'thu-thach' }]);
     if (!(await talk(E.lines[2], alive, 'wave'))) return;
     markSeen('final');
-    if (IDS.every((id) => seen[id])) await talk(E.done, alive, 'wave');
+    if (IDS.every((id) => seen[id])) {
+      if (D.trap) await trap.run();   // câu hỏi "cái bẫy nào" -> một cài đặt -> lời hẹn
+      if (alive()) await talk(E.done, alive, 'wave');
+    }
     finish(alive);
   }
 

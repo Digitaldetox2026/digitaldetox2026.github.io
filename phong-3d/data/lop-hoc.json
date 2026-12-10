@@ -1,0 +1,110 @@
+{
+  "_ghiChu": "Chữ của chế độ lớp học (kịch bản 10 phút). Lời hẹn lấy từ data/journey.json (nguon S12). Không thu dữ liệu học sinh. Không số liệu, không chẩn đoán.",
+  "title": "Sinh hoạt lớp 10 phút",
+  "brand": "D-RESET",
+  "openRoom": "Mở phòng",
+  "openHint": "Mở ở tab mới. Bấm \"Vào\" ở màn đầu rồi chờ vài giây.",
+  "prev": "Lùi",
+  "next": "Tiếp",
+  "pause": "Dừng",
+  "resume": "Chạy",
+  "reset": "Đặt lại giờ",
+  "timeUp": "Hết giờ (không tự chuyển)",
+  "stepOf": "Bước {n} / {total}",
+  "minutes": "{m} phút",
+  "hintShow": "Hiện gợi ý lời nói",
+  "hintHide": "Ẩn gợi ý lời nói",
+  "hintTitle": "Thầy cô có thể đọc",
+  "keys": "Phím: ← → chuyển bước, Dấu cách dừng/chạy, G ẩn/hiện gợi ý",
+  "steps": [
+    {
+      "id": "chao",
+      "name": "Chào",
+      "seconds": 60,
+      "big": "Hôm nay mình cùng nghỉ mắt 10 phút",
+      "sub": "Không phải kiểm tra. Không ai bị hỏi riêng.",
+      "hint": [
+        "Chào cả lớp. Hôm nay mình có 10 phút để thử vài việc nhỏ cùng nhau.",
+        "Không có đúng sai, không ai phải nói về điện thoại của mình nếu không muốn.",
+        "Ai thấy không thoải mái ở phần nào thì cứ ngồi yên nghe, không bắt buộc."
+      ]
+    },
+    {
+      "id": "tho",
+      "name": "Thở cùng nhau",
+      "seconds": 120,
+      "room": "chanh-niem",
+      "big": "Đặt tay lên bàn. Thở chậm cùng nhau",
+      "sub": "Hít vào bằng mũi, thở ra thật chậm.",
+      "hint": [
+        "Mình ngồi thẳng lưng, đặt hai tay lên bàn, mắt nhìn xuống hoặc nhắm lại.",
+        "Hít vào bằng mũi, đếm chậm một, hai, ba. Thở ra bằng miệng, đếm một, hai, ba, bốn.",
+        "Nếu đầu óc nghĩ sang chuyện khác thì không sao, mình nhẹ nhàng quay lại hơi thở.",
+        "Thầy cô có thể mở phòng Chánh niệm để cả lớp nhìn vòng tròn thở theo."
+      ]
+    },
+    {
+      "id": "hien-vat",
+      "name": "Một hiện vật",
+      "seconds": 180,
+      "room": "hieu-co-che",
+      "big": "Có cái bẫy nào làm mình ở lại lâu hơn dự định?",
+      "sub": "Cả lớp nhìn một hiện vật, mỗi bạn tự nghĩ trong đầu.",
+      "hint": [
+        "Mở phòng Hiểu cơ chế, chọn một hiện vật để cả lớp cùng xem.",
+        "Hỏi cả lớp: bạn nào từng định xem một video thôi mà xem mãi? Giơ tay nếu muốn, không giơ cũng được.",
+        "Nhắc nhẹ: nhiều ứng dụng được thiết kế để mình khó dừng, nên khó dừng không phải do mình yếu."
+      ]
+    },
+    {
+      "id": "loi-hen",
+      "name": "Lời hẹn chung",
+      "seconds": 180,
+      "big": "Cả lớp chọn một lời hẹn nhỏ",
+      "sub": "Giơ tay chọn một. Không ghi lại ai chọn gì.",
+      "pick": ["chanh-niem:cn3", "hieu-co-che:hc2", "ngoai-man-hinh:nm1"],
+      "pickIf": "Nếu",
+      "pickThen": "thì",
+      "pickNote": "Chọn xong chỉ để cả lớp cùng nhớ. Trang này không lưu gì.",
+      "hint": [
+        "Đọc ba lựa chọn trên màn hình, mỗi lựa chọn dừng vài giây.",
+        "Mời cả lớp giơ tay chọn lời hẹn mà mình thấy dễ làm nhất. Chọn nhiều hơn một cũng được.",
+        "Bấm vào lựa chọn nhiều tay nhất để làm sáng lên, rồi cả lớp đọc to một lần.",
+        "Nhắc: đây là việc nhỏ để thử, hôm sau thấy chưa hợp thì đổi cũng được."
+      ]
+    },
+    {
+      "id": "ket",
+      "name": "Kết",
+      "seconds": 60,
+      "big": "Cảm ơn cả lớp. Hôm nay vậy là đủ",
+      "sub": "Phiếu tuần để tự đánh dấu, không nộp cho ai.",
+      "closing": true,
+      "printLabel": "In phiếu tuần",
+      "care": "Nếu dạo này bạn thấy nặng nề, hãy nói chuyện với thầy cô hoặc người lớn bạn tin. Cần gấp thì gọi 111.",
+      "hint": [
+        "Phát phiếu tuần. Mỗi bạn tự viết lời hẹn của mình, không cần ghi tên.",
+        "Nhắc: phiếu để tự dùng, không chấm, không nộp.",
+        "Đọc câu cuối trên màn hình. Nếu bạn nào muốn nói chuyện riêng, thầy cô luôn sẵn lòng."
+      ]
+    }
+  ],
+  "phieu": {
+    "title": "Phiếu tuần của mình",
+    "sub": "Tự đánh dấu, không nộp, không chấm điểm.",
+    "name": "Tên (không bắt buộc): ......................................",
+    "promiseTitle": "Lời hẹn của mình tuần này",
+    "if": "Nếu",
+    "then": "thì",
+    "days": ["Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy", "Chủ nhật"],
+    "colDay": "Ngày",
+    "colDone": "Mình đã thử",
+    "colNote": "Ghi chú nhỏ (một câu cũng được)",
+    "tick": "Xong",
+    "restNote": "Ngày nào nghỉ cũng không sao. Bắt đầu lại lúc nào cũng được.",
+    "care": "Nếu dạo này bạn thấy nặng nề, hãy nói chuyện với thầy cô hoặc người lớn bạn tin. Cần gấp thì gọi 111.",
+    "print": "In phiếu",
+    "back": "Về trang lớp học",
+    "printHint": "Khi in, chọn khổ A4, in đen trắng."
+  }
+}

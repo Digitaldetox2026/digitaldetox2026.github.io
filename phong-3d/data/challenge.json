@@ -402,7 +402,8 @@
     },
     "props": {
       "charger": "Trạm sạc: chỗ điện thoại nghỉ qua đêm, xa giường. Để máy xa tầm tay là thói quen giúp bạn bớt bị cám dỗ cầm máy lúc sắp ngủ. Bạn sẽ làm việc này ở Ngày 3.",
-      "table": "Bàn ăn không điện thoại: cất máy vào hộp, ăn chậm, nhìn món ăn và người ngồi cùng. Bạn sẽ thử ở Ngày 4."
+      "table": "Bàn ăn không điện thoại: cất máy vào hộp, ăn chậm, nhìn món ăn và người ngồi cùng. Bạn sẽ thử ở Ngày 4.",
+      "calendar": "Lịch nhắc: mình có thể tạo cho bạn 14 lời nhắc, mỗi ngày một việc nhỏ, đúng giờ bạn chọn. Bạn chạm vào lịch để bắt đầu nhé."
     },
     "ifThen": {
       "intro": "Viết sẵn kế hoạch dạng \"Nếu... thì...\" có thể giúp bạn làm đúng kế hoạch. Bằng chứng có, nhưng hiệu quả không lớn, nên chỉ là một gợi ý để bạn thử.",
@@ -426,6 +427,54 @@
       "boardEmpty": "(Chạm vào bảng để viết kế hoạch)",
       "done": "Xong rồi. Khi nào muốn sửa, bạn cứ chạm lại vào tấm bảng nhé."
     },
-    "askLikert": "Hôm nay mình làm lại bộ câu hỏi để xem bạn đã thay đổi gì so với lần đầu. Vẫn không có câu trả lời đúng hay sai nhé."
+    "askLikert": "Hôm nay mình làm lại bộ câu hỏi để xem bạn đã thay đổi gì so với lần đầu. Vẫn không có câu trả lời đúng hay sai nhé.",
+    "calendar": {
+      "nguon": "S12",
+      "calName": "D-RESET: Thử thách 14 ngày",
+      "summary": "D-RESET ngày {n}: {title}",
+      "descTail": "Mỗi ngày chỉ một việc nhỏ. Hôm nào chưa làm được cũng không sao, ngày mai thử lại. Nếu bạn thấy mệt hay buồn kéo dài, hãy nói với thầy cô hoặc người lớn bạn tin; cần gấp thì gọi 111.",
+      "alarm": "Đến giờ việc nhỏ ngày {n}: {title}",
+      "later": "Để sau",
+      "intro": "Đây là lịch của khu vườn. Mình có thể tạo một file lịch gồm 14 lời nhắc, mỗi ngày một việc nhỏ, để điện thoại tự nhắc bạn đúng giờ. File chỉ nằm trên máy bạn, mình không gửi đi đâu. Bạn muốn được nhắc lúc mấy giờ?",
+      "times": [
+        {
+          "label": "Sáng 6:45",
+          "h": 6,
+          "m": 45
+        },
+        {
+          "label": "Trưa 12:30",
+          "h": 12,
+          "m": 30
+        },
+        {
+          "label": "Chiều 17:00",
+          "h": 17,
+          "m": 0
+        },
+        {
+          "label": "Tối 20:00",
+          "h": 20,
+          "m": 0
+        }
+      ],
+      "askDate": "Nhắc lúc {time}. Bạn muốn bắt đầu từ ngày nào?",
+      "fromToday": "Từ hôm nay",
+      "fromTomorrow": "Từ ngày mai",
+      "done": "Xong rồi! Mình vừa tải về một file tên d-reset-thu-thach-14-ngay.ics: 14 lời nhắc, bắt đầu từ {date}, mỗi ngày lúc {time}. Bạn mở file đó để thêm vào lịch điện thoại. Cần mình chỉ cách mở không?",
+      "androidBtn": "Cách mở trên Android",
+      "iphoneBtn": "Cách mở trên iPhone",
+      "fine": "Mình biết rồi",
+      "android": [
+        "Trên Android: kéo thanh thông báo xuống, chạm vào file vừa tải xong (hoặc mở ứng dụng Tệp, thư mục Tải xuống).",
+        "Chọn mở bằng Google Lịch rồi chạm Thêm hoặc Nhập. Nếu máy hỏi lịch nào, chọn lịch của bạn."
+      ],
+      "iphone": [
+        "Trên iPhone: mở Safari, tải file xong thì chạm vào biểu tượng tải xuống ở góc trên rồi chạm vào file (hoặc mở ứng dụng Tệp, mục Tải về).",
+        "Máy sẽ hiện danh sách lời nhắc, chạm Thêm tất cả ở cuối màn hình rồi chọn lịch. Nếu mở bằng máy tính, bạn có thể nhấp đúp vào file hoặc kéo vào Google Lịch."
+      ],
+      "bye": "Nếu hôm nào lỡ bỏ qua một lời nhắc thì cũng không sao, lời nhắc chỉ để giúp bạn nhớ. Muốn xoá thì xoá cả lịch \"D-RESET\" trong ứng dụng Lịch là xong.",
+      "close": "Cảm ơn Reset"
+    }
   }
 }
