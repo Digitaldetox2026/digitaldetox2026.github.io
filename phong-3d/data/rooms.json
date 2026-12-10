@@ -21,7 +21,15 @@
       "demo": false,
       "object": "Ngồi trò chuyện với Reset",
       "enter": "Đây là góc trò chuyện. Chạm vào chiếc ghế bành có vòng sáng vàng để ngồi, mình sẽ ngồi đối diện và hỏi bạn vài câu nhé.",
-      "hint": "Chạm vào chiếc ghế bành có vòng sáng vàng để ngồi trò chuyện với mình nhé."
+      "hint": "Chạm vào chiếc ghế bành có vòng sáng vàng để ngồi trò chuyện với mình nhé. Cuốn sách trên bục gỗ cũng là của nhóm mình, bạn đọc thử nhé.",
+      "book": {
+        "label": "Cẩm nang của nhóm",
+        "titleLines": ["MẮC KẸT TRONG", "THUẬT TOÁN, AI", "CẦM LÁI TƯ DUY?"],
+        "subtitle": "Cẩm nang Brainrot",
+        "pdf": "books/cam-nang-mac-ket-trong-thuat-toan.pdf",
+        "say": "Đây là cẩm nang nhóm mình viết, bạn đọc thử nhé! Chạm sách thêm lần nữa, mình sẽ mở ra ở tab mới.",
+        "blocked": "Trình duyệt chặn cửa sổ mới rồi. Bạn cho phép mở tab mới, rồi chạm sách lại nhé."
+      }
     },
     {
       "id": "tro-choi",

@@ -3,6 +3,7 @@
 import { buildTalkProps, SEAT_P, SEAT_R, signSpots } from './talk-props.js';
 import { createSignposts } from './signposts.js';
 import { createCompare } from './talk-compare.js';
+import { buildBook } from './talk-book.js';
 import { openLikert, RETEST_KEY } from '../rooms/likert.js';
 import { retestIsDue, dayLabel } from '../rooms/likert-journey.js';
 import { load } from '../storage.js';
@@ -20,6 +21,7 @@ export function createTalkRoom(built, ctx) {
     onGo: (id) => ctx.goto(id, { open: true }),
   });
   const compare = createCompare({ group: built.group });
+  const book = room.book ? buildBook({ built, ctx, book: room.book }) : null;   // cuốn cẩm nang trên bục đọc (talk-book.js)
   const seated = () => ctx.sitting === seat;
 
   /** Đã hẹn làm lại sau 14 ngày: tới hẹn thì nhắc nhẹ, chưa tới thì cho biết ngày hẹn (làm sớm cũng được). */
@@ -54,7 +56,7 @@ export function createTalkRoom(built, ctx) {
     enter() { signs.hide(); compare.hide(); startIn = -1; noteIn = retestNote() ? 9.6 : -1; },
     leave() { signs.hide(); compare.hide(); startIn = -1; noteIn = -1; },
     update(t, dt, isActive) {
-      props.update(t); signs.update(dt); compare.update(dt);
+      props.update(t); signs.update(dt); compare.update(dt); if (book) book.update(t, dt);
       if (!isActive) return;
       props.setChairTag(!seated());
       if (noteIn > 0) { noteIn -= dt; if (noteIn <= 0) { noteIn = -1; if (!seated()) { const n = retestNote(); if (n) ctx.say(n, 9000); } } }
